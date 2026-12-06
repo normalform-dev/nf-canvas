@@ -5,8 +5,13 @@ export const CLIENT_ID = crypto.randomUUID();
 const headers = { "content-type": "application/json", "x-canvas-client": CLIENT_ID };
 
 export async function loadBoard(): Promise<Board> {
-  const res = await fetch("/api/board");
-  if (!res.ok) throw new Error(`The board did not load (${res.status})`);
+  const res = await fetch("/api/board").catch(() => {
+    throw new Error("The board did not load because the canvas server did not answer. Start it with nf-canvas start, then reload this page.");
+  });
+  if (!res.ok) {
+    const reason = String((await res.json().catch(() => ({}))).error ?? `the server answered ${res.status}`).replace(/\.$/, "");
+    throw new Error(`The board did not load: ${reason}. Check the canvas log in ~/.nf-canvas, or restart the canvas with nf-canvas stop and nf-canvas start, then reload this page.`);
+  }
   return res.json();
 }
 
