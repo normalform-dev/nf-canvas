@@ -5,9 +5,9 @@ import { CustomSettings } from "./CustomWidget";
 import { useActions, useWidgetModel } from "../lib/model";
 import type { Aggregate, ChartConfig, ChartType, Widget } from "../types";
 
-const CHARTS: { id: ChartType; label: string }[] = [
+const CHARTS: { id: ChartType; label: string; name?: string }[] = [
   { id: "bar", label: "Bar" },
-  { id: "bar-horizontal", label: "Bar →" },
+  { id: "bar-horizontal", label: "Bar →", name: "Horizontal bar" },
   { id: "bar-stacked", label: "Stacked" },
   { id: "line", label: "Line" },
   { id: "area", label: "Area" },
@@ -97,7 +97,7 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
       <Field label="Chart type">
         <div className="chips">
           {CHARTS.map((c) => (
-            <button key={c.id} className={cfg.chart === c.id ? "on" : ""} onClick={() => set({ chart: c.id })}>{c.label}</button>
+            <button key={c.id} className={cfg.chart === c.id ? "on" : ""} aria-pressed={cfg.chart === c.id} aria-label={c.name} onClick={() => set({ chart: c.id })}>{c.label}</button>
           ))}
         </div>
       </Field>

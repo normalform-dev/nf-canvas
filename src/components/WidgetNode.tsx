@@ -102,7 +102,7 @@ export const WidgetNode = memo(function WidgetNode({ data, selected }: NodeProps
 
       <nav className="tabs nodrag">
         {(["chart", "split", "data", "json", "source"] as Tab[]).map((t) => (
-          <button key={t} className={tab === t ? "on" : ""} onClick={() => setTab(t)}>
+          <button key={t} className={tab === t ? "on" : ""} aria-pressed={tab === t} onClick={() => setTab(t)}>
             {TAB_LABEL[t]}{t === "data" && ds ? ` · ${ds.rows.length}` : ""}
           </button>
         ))}
