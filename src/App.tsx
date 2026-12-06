@@ -82,7 +82,7 @@ function Canvas() {
     const merged = { ...prev?.patch, ...patch };
     const timer = setTimeout(() => {
       pending.current.delete(id);
-      patchWidget(id, merged).then(() => setError(null), (e) => setError(String(e.message ?? e)));
+      patchWidget(id, merged).then(() => setError(null), (e) => setError(`Not saved: ${String(e.message ?? e)} The board kept its earlier setting; reload the page to see it.`));
     }, delay);
     pending.current.set(id, { timer, patch: merged });
   }, []);
@@ -180,7 +180,12 @@ function Canvas() {
 
           {modes.hand && <HandLayer />}
           <ModeBar {...modes} />
-          {error && <div className="banner error">{error}</div>}
+          {error && (
+            <div className="banner error" role="alert">
+              <span>{error}</span>
+              <button type="button" onClick={() => setError(null)} aria-label="Dismiss this message">✕</button>
+            </div>
+          )}
           {loaded && nodes.length === 0 && <EmptyState />}
         </div>
         {selected && <Inspector key={selected.id} widget={selected} onClose={() => setNodes((ns) => ns.map((n) => (n.selected ? { ...n, selected: false } : n)))} />}
