@@ -171,7 +171,7 @@ export default defineWidget<Props>({
     return (
       <div className="field">
         <h4>Region</h4>
-        <select value={regions.includes(props.region) ? props.region : "All"} onChange={(e) => setProps({ region: e.target.value })}>
+        <select aria-label="Region" value={regions.includes(props.region) ? props.region : "All"} onChange={(e) => setProps({ region: e.target.value })}>
           {["All", ...regions].map((r) => <option key={r}>{r}</option>)}
         </select>
       </div>

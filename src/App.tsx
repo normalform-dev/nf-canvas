@@ -171,7 +171,7 @@ function Canvas() {
             </span>
             <span className="muted">{nodes.length} widget{nodes.length === 1 ? "" : "s"}</span>
             <button onClick={() => flow.fitView({ padding: 0.2, duration: 400, maxZoom: 1 })} disabled={!nodes.length}>Fit all</button>
-            <select value={theme} onChange={(e) => { setTheme(e.target.value as Theme); localStorage.setItem(THEME_KEY, e.target.value); }}>
+            <select aria-label="Theme" value={theme} onChange={(e) => { setTheme(e.target.value as Theme); localStorage.setItem(THEME_KEY, e.target.value); }}>
               <option value="system">System theme</option>
               <option value="light">Light</option>
               <option value="dark">Dark</option>

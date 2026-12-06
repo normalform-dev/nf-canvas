@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { PALETTE } from "../lib/chart";
 import { useRendererNames } from "../lib/renderers";
 import { CustomSettings } from "./CustomWidget";
@@ -43,14 +43,14 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
   const rendererNames = useRendererNames();
   const rendererField = (
     <Field label="Drawn by">
-      <select
+      <Select
         value={renderer ?? ""}
         onChange={(e) => actions.setConfig(widget.id, { ...widget.config, renderer: e.target.value || undefined })}
       >
         <option value="">Built-in chart</option>
         {rendererNames.map((n) => <option key={n} value={n}>Custom: {n}</option>)}
         {renderer && !rendererNames.includes(renderer) && <option value={renderer}>Custom: {renderer} (missing)</option>}
-      </select>
+      </Select>
     </Field>
   );
   if (renderer) {
@@ -60,9 +60,9 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
         {rendererField}
         {datasets.length > 1 && (
           <Field label="Table in the result">
-            <select value={ds?.path ?? ""} onChange={(e) => actions.setConfig(widget.id, { ...widget.config, path: e.target.value })}>
+            <Select value={ds?.path ?? ""} onChange={(e) => actions.setConfig(widget.id, { ...widget.config, path: e.target.value })}>
               {datasets.map((d) => <option key={d.path} value={d.path}>{d.label} · {d.rows.length} rows</option>)}
-            </select>
+            </Select>
           </Field>
         )}
         <CustomSettings renderer={renderer} widget={widget} datasets={datasets} dataset={ds} selected />
@@ -88,9 +88,9 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
 
       {datasets.length > 1 && (
         <Field label="Table in the result">
-          <select value={ds.path} onChange={(e) => set({ path: e.target.value, x: undefined, y: undefined, series: undefined, highlight: [], colors: {} })}>
+          <Select value={ds.path} onChange={(e) => set({ path: e.target.value, x: undefined, y: undefined, series: undefined, highlight: [], colors: {} })}>
             {datasets.map((d) => <option key={d.path} value={d.path}>{d.label} · {d.rows.length} rows</option>)}
-          </select>
+          </Select>
         </Field>
       )}
 
@@ -103,9 +103,9 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
       </Field>
 
       <Field label={cfg.chart === "pie" ? "Slices" : "Category axis (x)"}>
-        <select value={cfg.x ?? ""} onChange={(e) => set({ x: e.target.value, highlight: [] })}>
+        <Select value={cfg.x ?? ""} onChange={(e) => set({ x: e.target.value, highlight: [] })}>
           {ds.columns.map((c) => <option key={c.name} value={c.name}>{c.name} ({c.kind})</option>)}
-        </select>
+        </Select>
       </Field>
 
       <Field label={cfg.series ? "Measure" : "Measures (one value axis)"}>
@@ -131,29 +131,29 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
 
       {cfg.chart !== "pie" && (
         <Field label="Split into series by">
-          <select value={cfg.series ?? ""} onChange={(e) => set({ series: e.target.value, colors: {} })}>
+          <Select value={cfg.series ?? ""} onChange={(e) => set({ series: e.target.value, colors: {} })}>
             <option value="">None</option>
             {ds.columns.filter((c) => c.kind !== "number" && c.name !== cfg.x).map((c) => (
               <option key={c.name} value={c.name}>{c.name} ({c.distinct})</option>
             ))}
-          </select>
+          </Select>
         </Field>
       )}
 
       <div className="row2">
         <Field label="Combine rows by">
-          <select value={cfg.aggregate} onChange={(e) => set({ aggregate: e.target.value as Aggregate })}>
+          <Select value={cfg.aggregate} onChange={(e) => set({ aggregate: e.target.value as Aggregate })}>
             {["sum", "avg", "min", "max", "count", "first"].map((a) => <option key={a}>{a}</option>)}
-          </select>
+          </Select>
         </Field>
         <Field label="Order">
-          <select value={cfg.sort} onChange={(e) => set({ sort: e.target.value as ChartConfig["sort"] })}>
+          <Select value={cfg.sort} onChange={(e) => set({ sort: e.target.value as ChartConfig["sort"] })}>
             <option value="none">As returned</option>
             <option value="x-asc">Category A→Z</option>
             <option value="x-desc">Category Z→A</option>
             <option value="value-desc">Largest first</option>
             <option value="value-asc">Smallest first</option>
-          </select>
+          </Select>
         </Field>
       </div>
 
@@ -190,7 +190,7 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
 
       {cfg.chart !== "table" && (
         <Field label={`Highlight (${highlight.size} of ${model.categories.length}) — or click a mark`}>
-          {model.categories.length > 12 && <input className="filter" placeholder="Filter categories" value={filter} onChange={(e) => setFilter(e.target.value)} />}
+          {model.categories.length > 12 && <input className="filter" placeholder="Filter categories…" aria-label="Filter categories" autoComplete="off" value={filter} onChange={(e) => setFilter(e.target.value)} />}
           <div className="hl-list">
             {cats.map((c) => (
               <label key={c}>
@@ -295,11 +295,20 @@ function JsonField({ value, onCommit }: { value: Record<string, unknown>; onComm
   );
 }
 
+// The id of the heading of the field a control sits in, so a select can name itself by that heading.
+const FieldLabel = createContext<string | undefined>(undefined);
+
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  const id = useId();
   return (
     <section className="field">
-      <h3>{label}</h3>
-      {children}
+      <h3 id={id}>{label}</h3>
+      <FieldLabel.Provider value={id}>{children}</FieldLabel.Provider>
     </section>
   );
+}
+
+// A select named by its field's heading, so a screen reader says "Category axis (x)" and not just "popup button".
+function Select(props: React.SelectHTMLAttributes<HTMLSelectElement>) {
+  return <select aria-labelledby={useContext(FieldLabel)} {...props} />;
 }
