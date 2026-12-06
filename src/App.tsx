@@ -170,7 +170,7 @@ function Canvas() {
             <span className={`status ${live ? "live" : "off"}`} title={live ? "Receiving pushes" : "Not connected to the board server"}>
               {live ? "live" : "offline"}
             </span>
-            <span className="muted">{nodes.length} widget{nodes.length === 1 ? "" : "s"}</span>
+            <span className="muted" aria-live="polite">{loaded ? `${nodes.length} widget${nodes.length === 1 ? "" : "s"}` : error ? "Not loaded" : "Loading…"}</span>
             <button onClick={() => flow.fitView({ padding: 0.2, duration: 400, maxZoom: 1 })} disabled={!nodes.length}>Fit all</button>
             <select aria-label="Theme" value={theme} onChange={(e) => { setTheme(e.target.value as Theme); localStorage.setItem(THEME_KEY, e.target.value); }}>
               <option value="system">System theme</option>
