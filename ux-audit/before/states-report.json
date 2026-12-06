@@ -1,0 +1,100 @@
+{
+  "slow-light": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-slow-load-light.png",
+    "visibleText": "nf canvas\nlive\n0 widgets\nFit all\nSystem theme\nLight\nDark\nQ\nH\nV"
+  },
+  "slow-dark": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-slow-load-dark.png",
+    "visibleText": "nf canvas\nlive\n0 widgets\nFit all\nSystem theme\nLight\nDark\nQ\nH\nV"
+  },
+  "loadError-light": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-load-error-light.png",
+    "banner": "The board did not load (500)",
+    "emptyShown": 0
+  },
+  "loadError-dark": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-load-error-dark.png",
+    "banner": "The board did not load (500)",
+    "emptyShown": 0
+  },
+  "sseDown": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-events-down.png",
+    "status": "offline",
+    "statusTitle": "Not connected to the board server"
+  },
+  "tabs": {
+    "Chart + data": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-tab-chart-data.png",
+    "Data": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-tab-data.png",
+    "Raw JSON": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-tab-raw-json.png",
+    "Source": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-tab-source.png"
+  },
+  "warnPill": "q2 was cut at its row limit of 500 rows, so the answer may be incomplete.\nSource shop answered in 4.2 s, close to the 5 s limit.",
+  "manyRows": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-many-rows.png",
+    "foot": "1500 rows · 4 columns\n‹\n1 / 15\n›",
+    "renderedRows": 100
+  },
+  "thFocusable": false,
+  "tablistRoles": {
+    "role": null,
+    "tabRole": null,
+    "selected": null
+  },
+  "zeroRows": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-zero-rows.png",
+    "text": "No rows\nPNG\nCSV\n⧉\n✕\nChart\nChart + data\nData · 1\nRaw JSON\nSource\nrows\n[]\n1 rows · 1 columns"
+  },
+  "oneRow": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-one-row.png",
+    "foot": "1 rows · 2 columns"
+  },
+  "tabErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "emptyTitle": {
+    "valueAfterBlur": "Spend by quarter",
+    "feedback": null
+  },
+  "patchRefused": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/states-save-refused-dark.png",
+    "banner": "Column \"gross\" is not in table byRegion. Columns: group, quarter, net.",
+    "chartNow": "Bar",
+    "dismissable": 0
+  },
+  "badJson": "inspector JSON field not found",
+  "inputErrors": [
+    "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  ],
+  "modeButtonNames": [
+    {
+      "text": "Q",
+      "aria": null,
+      "title": "Lock the layout: no moving, resizing or deleting (Q)"
+    },
+    {
+      "text": "H",
+      "aria": null,
+      "title": "Hand: drag anywhere to pan (H, or hold Space)"
+    },
+    {
+      "text": "V",
+      "aria": null,
+      "title": "Selection: select, move and resize widgets (V)"
+    }
+  ],
+  "iconButtonNames": [
+    "PNG|aria=null|title=Download the chart as PNG",
+    "CSV|aria=null|title=Download the rows as CSV",
+    "⧉|aria=null|title=Duplicate",
+    "✕|aria=null|title=Delete",
+    "Data|aria=null|title=Show the data, raw JSON and source"
+  ],
+  "nodeFocus": {
+    "outline": "none 3px",
+    "shadow": "none",
+    "ariaLabel": null,
+    "role": "group"
+  },
+  "enterSelects": true,
+  "nodesBeforeDelete": 7
+}

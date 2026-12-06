@@ -1,0 +1,2300 @@
+{
+  "phase": "full",
+  "runs": [
+    {
+      "tag": "375-light",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-375-light-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-375-light-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [
+          ".toolbar × .modebar"
+        ],
+        "canvasWidth": 375
+      },
+      "axeBoard": [
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > nav"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            "select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            "select"
+          ]
+        }
+      ],
+      "smallTargets": [
+        "div.editable \"Title: Spend by quarter.\" 66x3",
+        "div.editable \"Description: How did spe\" 66x2",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 40\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: Net, gross and re\" 66x3",
+        "div.editable \"Description: This descri\" 66x5",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 40\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: Every order (1,50\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 1500\" 12x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: One row. Press En\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 1\" 8x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: No rows. Press En\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button.on \"Data · 1\" 9x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "th \"rows\" 89x3",
+        "button \"Data\" 6x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "div.editable \"Title: Where the money w\" 82x4",
+        "div.ledger-col \"2024-Q1: net 1,421,545.1\" 9x22",
+        "div.ledger-col \"2024-Q2: net 1,474,626.7\" 9x22",
+        "div.ledger-col \"2024-Q3: net 1,512,247.9\" 9x22",
+        "div.ledger-col \"2024-Q4: net 1,536,665.6\" 9x22",
+        "div.ledger-col \"2025-Q1: net 1,495,247.2\" 9x22",
+        "div.ledger-col \"2025-Q2: net 1,443,093.9\" 9x22",
+        "div.ledger-col \"2025-Q3: net 1,512,555.5\" 9x22",
+        "div.ledger-col \"2025-Q4: net 1,527,711.4\" 9x22",
+        "button.on \"All\" 6x3",
+        "button \"Central\" 10x3",
+        "button \"East\" 7x3",
+        "button \"North\" 8x3",
+        "button \"South\" 8x3",
+        "button \"West\" 7x3",
+        "div.editable \"Title: Most-ordered SKUs\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 80\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "button.react-flow__controls-button \"Zoom In\" 26x26",
+        "button.react-flow__controls-button \"Zoom Out\" 26x26",
+        "button.react-flow__controls-button \"Fit View\" 26x26",
+        "button \"Fit all\" 44x40",
+        "select \"System themeLightDark\" 121x26",
+        "button \"Q\" 36x32",
+        "button \"H\" 36x32",
+        "button.on \"V\" 36x32"
+      ],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Spend by quarterHow did spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Net, gross and returned spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Every order (1,500 rows)PNGCSV",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "selectError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.widget header').first()\u001b[22m\n\u001b[2m    - locator resolved to <header class=\"widget-drag\">…</header>\u001b[22m\n\u001b[",
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [
+          ".modebar -32,12 139x42",
+          ".react-flow__minimap -140,647 200x150"
+        ],
+        "overlaps": [
+          ".toolbar × .modebar",
+          ".toolbar × .inspector",
+          ".modebar × .inspector",
+          ".react-flow__minimap × .react-flow__controls"
+        ],
+        "canvasWidth": 75
+      },
+      "axeSelected": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".chips > .on"
+          ]
+        },
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".selected.widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > nav"
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            ".toolbar > select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 6,
+          "targets": [
+            ".toolbar > select",
+            "section:nth-child(4) > select",
+            "section:nth-child(6) > select",
+            "section:nth-child(8) > select"
+          ]
+        }
+      ],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "error: Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "375-dark",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-375-dark-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-375-dark-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [
+          ".toolbar × .modebar"
+        ],
+        "canvasWidth": 375
+      },
+      "axeBoard": [
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > nav"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            "select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            "select"
+          ]
+        }
+      ],
+      "smallTargets": [
+        "div.editable \"Title: Spend by quarter.\" 66x3",
+        "div.editable \"Description: How did spe\" 66x2",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 40\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: Net, gross and re\" 66x3",
+        "div.editable \"Description: This descri\" 66x5",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 40\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: Every order (1,50\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 1500\" 12x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: One row. Press En\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 1\" 8x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: No rows. Press En\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button.on \"Data · 1\" 9x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "th \"rows\" 89x3",
+        "button \"Data\" 6x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "div.editable \"Title: Where the money w\" 82x4",
+        "div.ledger-col \"2024-Q1: net 1,421,545.1\" 9x22",
+        "div.ledger-col \"2024-Q2: net 1,474,626.7\" 9x22",
+        "div.ledger-col \"2024-Q3: net 1,512,247.9\" 9x22",
+        "div.ledger-col \"2024-Q4: net 1,536,665.6\" 9x22",
+        "div.ledger-col \"2025-Q1: net 1,495,247.2\" 9x22",
+        "div.ledger-col \"2025-Q2: net 1,443,093.9\" 9x22",
+        "div.ledger-col \"2025-Q3: net 1,512,555.5\" 9x22",
+        "div.ledger-col \"2025-Q4: net 1,527,711.4\" 9x22",
+        "button.on \"All\" 6x3",
+        "button \"Central\" 10x3",
+        "button \"East\" 7x3",
+        "button \"North\" 8x3",
+        "button \"South\" 8x3",
+        "button \"West\" 7x3",
+        "div.editable \"Title: Most-ordered SKUs\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"⧉\" 3x3",
+        "button \"✕\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 80\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "button.react-flow__controls-button \"Zoom In\" 26x26",
+        "button.react-flow__controls-button \"Zoom Out\" 26x26",
+        "button.react-flow__controls-button \"Fit View\" 26x26",
+        "button \"Fit all\" 44x40",
+        "select \"System themeLightDark\" 121x26",
+        "button \"Q\" 36x32",
+        "button \"H\" 36x32",
+        "button.on \"V\" 36x32"
+      ],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Spend by quarterHow did spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Net, gross and returned spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Every order (1,500 rows)PNGCSV",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "selectError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.widget header').first()\u001b[22m\n\u001b[2m    - locator resolved to <header class=\"widget-drag\">…</header>\u001b[22m\n\u001b[",
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [
+          ".modebar -32,12 139x42",
+          ".react-flow__minimap -140,647 200x150"
+        ],
+        "overlaps": [
+          ".toolbar × .modebar",
+          ".toolbar × .inspector",
+          ".modebar × .inspector",
+          ".react-flow__minimap × .react-flow__controls"
+        ],
+        "canvasWidth": 75
+      },
+      "axeSelected": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".chips > .on"
+          ]
+        },
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".selected.widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > nav"
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            ".toolbar > select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 6,
+          "targets": [
+            ".toolbar > select",
+            "section:nth-child(4) > select",
+            "section:nth-child(6) > select",
+            "section:nth-child(8) > select"
+          ]
+        }
+      ],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "768-light",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-768-light-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-768-light-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [
+          ".toolbar × .modebar"
+        ],
+        "canvasWidth": 768
+      },
+      "axeBoard": [
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > nav"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            "select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            "select"
+          ]
+        }
+      ],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Spend by quarterHow did spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Net, gross and returned spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Every order (1,500 rows)PNGCSV",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [
+          ".toolbar × .modebar"
+        ],
+        "canvasWidth": 468
+      },
+      "axeSelected": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".chips > .on"
+          ]
+        },
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".selected.widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".selected.widget > header"
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".selected.widget > header",
+            ".selected.widget > nav"
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            ".toolbar > select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 7,
+          "targets": [
+            ".toolbar > select",
+            "section:nth-child(4) > select",
+            "section:nth-child(5) > select",
+            "section:nth-child(7) > select"
+          ]
+        }
+      ],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "768-dark",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-768-dark-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-768-dark-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [
+          ".toolbar × .modebar"
+        ],
+        "canvasWidth": 768
+      },
+      "axeBoard": [
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > nav"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            "select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            "select"
+          ]
+        }
+      ],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Spend by quarterHow did spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Net, gross and returned spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Every order (1,500 rows)PNGCSV",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [
+          ".toolbar × .modebar"
+        ],
+        "canvasWidth": 468
+      },
+      "axeSelected": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".chips > .on"
+          ]
+        },
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".selected.widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".selected.widget > header"
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".selected.widget > header",
+            ".selected.widget > nav"
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            ".toolbar > select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 7,
+          "targets": [
+            ".toolbar > select",
+            "section:nth-child(4) > select",
+            "section:nth-child(5) > select",
+            "section:nth-child(7) > select"
+          ]
+        }
+      ],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "1440-light",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-1440-light-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-1440-light-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 1440
+      },
+      "axeBoard": [
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > nav"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            "select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            "select"
+          ]
+        }
+      ],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Spend by quarterHow did spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Net, gross and returned spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Every order (1,500 rows)PNGCSV",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 1140
+      },
+      "axeSelected": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".chips > .on"
+          ]
+        },
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".selected.widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".selected.widget > header"
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".selected.widget > header",
+            ".selected.widget > nav"
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            ".toolbar > select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 7,
+          "targets": [
+            ".toolbar > select",
+            "section:nth-child(4) > select",
+            "section:nth-child(5) > select",
+            "section:nth-child(7) > select"
+          ]
+        }
+      ],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "1440-dark",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-1440-dark-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/before/full-1440-dark-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 1440
+      },
+      "axeBoard": [
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(1) > .widget > nav"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            "select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 1,
+          "targets": [
+            "select"
+          ]
+        }
+      ],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Spend by quarterHow did spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Net, gross and returned spend ",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Every order (1,500 rows)PNGCSV",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "⧉",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "✕",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 1140
+      },
+      "axeSelected": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".chips > .on"
+          ]
+        },
+        {
+          "id": "landmark-banner-is-top-level",
+          "impact": "moderate",
+          "help": "Banner landmark should not be contained in another landmark",
+          "nodes": 6,
+          "targets": [
+            ".selected.widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(2) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(3) > .widget > header",
+            ".react-flow__node.react-flow__node-widget.selectable:nth-child(4) > .widget > header"
+          ]
+        },
+        {
+          "id": "landmark-no-duplicate-banner",
+          "impact": "moderate",
+          "help": "Document should not have more than one banner landmark",
+          "nodes": 1,
+          "targets": [
+            ".selected.widget > header"
+          ]
+        },
+        {
+          "id": "landmark-one-main",
+          "impact": "moderate",
+          "help": "Document should have one main landmark",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "landmark-unique",
+          "impact": "moderate",
+          "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+          "nodes": 2,
+          "targets": [
+            ".selected.widget > header",
+            ".selected.widget > nav"
+          ]
+        },
+        {
+          "id": "page-has-heading-one",
+          "impact": "moderate",
+          "help": "Page should contain a level-one heading",
+          "nodes": 1,
+          "targets": [
+            "html"
+          ]
+        },
+        {
+          "id": "region",
+          "impact": "moderate",
+          "help": "All page content should be contained by landmarks",
+          "nodes": 5,
+          "targets": [
+            ".toolbar > strong",
+            ".status",
+            ".muted",
+            ".toolbar > select"
+          ]
+        },
+        {
+          "id": "select-name",
+          "impact": "critical",
+          "help": "Select element must have an accessible name",
+          "nodes": 7,
+          "targets": [
+            ".toolbar > select",
+            "section:nth-child(4) > select",
+            "section:nth-child(5) > select",
+            "section:nth-child(7) > select"
+          ]
+        }
+      ],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    }
+  ]
+}
