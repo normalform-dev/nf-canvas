@@ -46,7 +46,7 @@ What passed is listed at the end.
 
 ## Not changed: needs a decision
 
-These are recorded in `REPORT.md` with a recommendation for each.
+These were recorded in `REPORT.md` with a recommendation for each. In the second round you asked for all five recommendations, and `REPORT.md` lists how each was carried out.
 
 - **N1:** Deleting a widget, with ✕ or with the Delete key, is immediate and has no undo. Adding a confirmation or an undo changes the flow.
 - **N2:** A result whose rows list is empty, such as `{"rows": []}`, appears as a one-row table holding `[]`. The fix belongs in table inference (`src/lib/datasets.ts:23`), which the server also relies on.

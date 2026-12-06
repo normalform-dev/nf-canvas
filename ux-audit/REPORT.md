@@ -1,6 +1,6 @@
 # nf canvas UX hardening: report
 
-**Branch:** `ux-hardening/2026-12-05`, 25 commits on top of `main` (`74d55ba`). It is not merged and not pushed.
+**Branch:** `ux-hardening/2026-12-05`, 38 commits on top of `main` (`74d55ba`), over two rounds. It is not merged and not pushed.
 **Audited:** an audit canvas on port 5201 with a throwaway board, running this branch's code. Your live board (5199) and scratch board (5200) were not touched by the audit.
 **Tools:** Playwright 1.65 driving the installed Google Chrome (headless), axe-core 4.14, and Claude in Chrome for a final check in a real window. The checklist is Vercel's Web Interface Guidelines (the `web-design-guidelines` skill). The `frontend-design` skill was not installed, at your request.
 
@@ -48,7 +48,6 @@ Each fix is its own commit. "Before" and "after" are paths under `ux-audit/`.
 ## Still open
 
 - **Buttons inside widgets** (PNG, CSV, duplicate, delete, the view buttons) stay under 44 pixels on touch screens. They live on the canvas and scale with its zoom, so no fixed size can guarantee 44 pixels. Making them reliably large would mean a different touch layout for widgets, which is a design decision.
-- **Your own copy of the Ledger** in `~/.nf-canvas/widgets/ledger.tsx` still has an unlabeled region menu. I fixed the built-in copy in the repo, but your copy replaces it and lives outside the repo, so I left it alone. To fix it, copy the one-line change from `widgets/ledger.tsx` (`aria-label="Region"`), or copy the file over again.
 - **The data table still renders 100 rows per page** without virtualization. That is within the guidelines' tolerance for a paged table, and scrolling stayed smooth with 1,500 rows.
 - **One check in my script has a false negative.** The tab-walk check reports "focus not visible" on widgets, because it inspects the node itself while the ring is drawn on the card inside it. Screenshots `after/b8-node-focus-*.png` show the ring.
 
@@ -59,10 +58,10 @@ You asked for every recommendation below to be carried out, and each is now done
 | # | What was open | What the canvas does now | Commit |
 |---|---|---|---|
 | N1 | Deleting a widget was immediate and had no undo. | Deleting hides the widget and shows "Widget deleted · Undo" for six seconds. Undo, or ⌘Z or Ctrl+Z, brings it back. The canvas sends the delete when the message ends, at the next delete, or as the tab closes. | `39d2454` |
-| N2 | A result with an empty list showed a one-row table holding `[]`. | An empty list is a table with no rows, and the chart and Data tab say "This result has no rows". | `5f9b997` |
+| N2 | A result with an empty list showed a one-row table holding `[]`. | A result that holds only an empty list is a table with no rows, and the chart and Data tab say "This result has no rows". Beside real tables an empty list is ignored, and beside scalar fields those fields still show as one row. | `5f9b997`, a later follow-up commit |
 | N3 | The React Flow attribution was hidden, which needs a paid Pro plan. | The attribution shows in the bottom-right corner, and the mini-map sits above it. | `39d2454` |
 | N4 | After a refused save, the panel kept showing the refused setting. | The canvas reloads that widget from the board, so the panel shows the saved setting, and the message says so. | `39d2454` |
-| N5 | An 80-category bar chart drew overlapping labels. | A bar chart with more than 30 categories draws the largest 20 and says so under the plot. The Data tab still has every row. Folding the rest into one "Other" bar was tried and dropped, because its sum dwarfed every real bar. | `5493bb3` |
+| N5 | An 80-category bar chart drew overlapping labels. | A bar chart with more than 30 categories draws the largest 20 and says so under the plot. The Data tab still has every row, highlights may still name any category, and a date axis is never cut. Folding the rest into one "Other" bar was tried and dropped, because its sum dwarfed every real bar. | `5493bb3` |
 
 ## Test, typecheck and axe results
 
@@ -87,10 +86,10 @@ These changes came from your messages during the second round. Screenshots and t
 
 | Request | What changed | Commit | Screenshot |
 |---|---|---|---|
-| Use in-app drop-downs, not the system menu | Every drop-down is the canvas's own menu (`src/components/Select.tsx`), drawn in its colours in light and dark, with the full keyboard behaviour of a native menu. The SDK exports it, so custom widgets use it the same way as a `<select>`. Your four store widgets in `~/.nf-canvas/widgets` now use it, with labels; their earlier copies are in `~/.nf-canvas/widgets.backup-2026-12-05`. | `fc5c2b1` | `round2/menu-open-dark.png`, `round2/menu-theme-light.png` |
+| Use in-app drop-downs, not the system menu | Every drop-down is the canvas's own menu (`src/components/Select.tsx`), drawn in its colours in light and dark, with the full keyboard behaviour of a native menu. The SDK exports it, so custom widgets use it the same way as a `<select>`. Your four store widgets in `~/.nf-canvas/widgets` now use it, with labels, which means they need this branch: on `main` they fail to load. Their earlier copies are in `~/.nf-canvas/widgets.backup-2026-12-05`. | `fc5c2b1` | `round2/menu-open-dark.png`, `round2/menu-theme-light.png` |
 | Make widget settings resizable, and fix the close mark | Drag the panel's left edge, or focus it and use the arrow keys, Home and End; a double-click resets it. The browser remembers the width, between 260 and 640 pixels. The close mark is drawn, so it sits centred. | `0eec793` | `round2/resized-light.png`, `round2/inspector-head-dark.png` |
-| No white edge when dragging the canvas | The app is fixed to the window, the page cannot bounce, and the page behind the app has the canvas colour in both themes. | `fc5c2b1` | — |
-| A setting to centre a selected widget | "Focus on select" in the toolbar. When it is on, selecting one widget flies the view to centre it beside the panel and pulses its outline once. Reduced motion skips the animation. | `fc5c2b1` | `round2/focus-dark.png` |
+| No white edge when dragging the canvas | The app is fixed to the window, the page cannot bounce, and the page behind the app has the canvas colour in both themes. Headless Chrome cannot reproduce a trackpad bounce, so this is a likely fix that needs your confirmation on a trackpad. | `fc5c2b1` | — |
+| A setting to centre a selected widget | "Focus on select" in the toolbar. When it is on, selecting one widget, by a click or with Enter, flies the view to centre it beside the panel and pulses its outline once. Dragging a widget does not move the view, and reduced motion skips the animation. | `fc5c2b1` | `round2/focus-dark.png` |
 | Crowded bar labels | Side-by-side bars keep a gap, groups keep a wider one, and value labels that would still collide are hidden (the tooltip has them). Together with N5 this fixes the chart in your screenshot. | `fe660d5`, `5493bb3` | `round2/spacing-dark.png` |
 | Performance | ECharts loads as its own file, in parallel, and charts start a few per frame instead of all at once. | `8767206` | — |
 
