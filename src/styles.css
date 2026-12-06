@@ -40,11 +40,38 @@
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; margin: 0; }
+/* The canvas is the whole window. A trackpad drag must never bounce the page and show what is behind it, and what is
+   behind it has the canvas's own colour in case a browser bounces anyway. */
+html, body { overflow: hidden; overscroll-behavior: none; background: #f9f9f9; }
+html.dark, html.dark body { background: #0b0b0b; }
+@media (prefers-color-scheme: dark) { html:not(.light), html:not(.light) body { background: #0b0b0b; } }
 button, select, input { font: inherit; color: inherit; }
+
+/* Drop-down menus (components/Select.tsx): a button showing the choice, and a menu drawn in the canvas's colours. */
+.nf-select { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 4px 8px;
+  border: 1px solid var(--border); border-radius: 6px; background: var(--surface); text-align: left; cursor: pointer; }
+.nf-select:hover:not(:disabled) { border-color: color-mix(in srgb, var(--ink) 25%, transparent); }
+.nf-select[aria-expanded="true"] { border-color: var(--accent); box-shadow: 0 0 0 3px var(--wash); }
+.nf-select-value { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nf-select-chevron { flex-shrink: 0; color: var(--muted); transition: transform 120ms; }
+.nf-select[aria-expanded="true"] .nf-select-chevron { transform: rotate(180deg); }
+.nf-select-menu { position: fixed; z-index: 1000; margin: 0; padding: 4px; list-style: none; overflow-y: auto; outline: none;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08), 0 10px 28px rgba(0, 0, 0, 0.16); font-size: 13px;
+  animation: nf-menu-in 110ms ease-out; }
+.app.dark .nf-select-menu { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.55); }
+.nf-select-menu li { display: flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; border-radius: 5px; white-space: nowrap; cursor: pointer; }
+.nf-select-menu li.active { background: var(--wash); }
+.nf-select-menu li[aria-selected="true"] { font-weight: 600; }
+.nf-select-menu li.disabled { color: var(--muted); cursor: default; }
+.nf-select-check { flex-shrink: 0; color: var(--accent); }
+@keyframes nf-menu-in { from { opacity: 0; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .nf-select-menu { animation: none; } .nf-select-chevron { transition: none; } }
+@media (pointer: coarse) { .nf-select-menu li { min-height: 44px; } }
 code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
 .muted { color: var(--muted); }
 
-.app { display: flex; height: 100%; background: var(--plane); color-scheme: light; }
+.app { position: fixed; inset: 0; display: flex; overflow: hidden; background: var(--plane); color-scheme: light; }
 .app.dark { color-scheme: dark; }
 .canvas { position: relative; flex: 1; min-width: 0; container: canvas / inline-size; }
 .react-flow { --xy-background-color: var(--plane); --xy-node-border-radius: 10px; }
@@ -55,12 +82,19 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1
   display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 10px; white-space: nowrap;
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow);
 }
-.toolbar button, .toolbar select, .widget-actions button, .tabs button, .chips button, .pager button {
+.toolbar button, .toolbar .nf-select, .widget-actions button, .tabs button, .chips button, .pager button {
   background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; cursor: pointer;
 }
 .toolbar button:hover, .widget-actions button:hover, .tabs button:hover, .chips button:hover { background: var(--wash); }
 button:disabled { opacity: 0.4; cursor: default; }
 .toolbar h1 { margin: 0; font-size: inherit; font-weight: 700; }
+/* An on/off setting in the toolbar: a small switch before its label. */
+.toolbar .toggle { display: inline-flex; align-items: center; gap: 6px; }
+.toolbar .toggle .switch { position: relative; width: 22px; height: 12px; border-radius: 6px; background: var(--axis); transition: background 150ms; flex-shrink: 0; }
+.toolbar .toggle .switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 8px; height: 8px; border-radius: 50%; background: var(--surface); transition: transform 150ms; }
+.toolbar .toggle[aria-pressed="true"] .switch { background: var(--accent-strong); }
+.toolbar .toggle[aria-pressed="true"] .switch::after { transform: translateX(10px); }
+@media (prefers-reduced-motion: reduce) { .toolbar .toggle .switch, .toolbar .toggle .switch::after { transition: none; } }
 .status { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); }
 .status::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
 .status.live::before { background: #0aac23; }
@@ -169,7 +203,7 @@ body:has(.panel-resizer.dragging) { cursor: col-resize; user-select: none; }
 .inspector-head button:hover { background: var(--wash); color: var(--ink); }
 .field { margin-bottom: 14px; }
 .field h3, .field h4 { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 6px; }
-.field select, .field .filter { width: 100%; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
+.field .nf-select, .field .filter { width: 100%; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chips button { font-size: 12px; }
 .chips button.on { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
@@ -206,7 +240,7 @@ body:has(.panel-resizer.dragging) { cursor: col-resize; user-select: none; }
 .text-field { width: 100%; padding: 5px 7px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; resize: vertical; }
 .text-field:focus { outline: none; border-color: var(--accent); }
 /* Fields and menus in the inspector show focus with a ring, not only a 1px border colour. */
-.text-field:focus-visible, .json-field:focus-visible, .field select:focus-visible, .field .filter:focus-visible, .copy-field button:focus-visible {
+.text-field:focus-visible, .json-field:focus-visible, .field .nf-select:focus-visible, .nf-select:focus-visible, .field .filter:focus-visible, .copy-field button:focus-visible {
   outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
 
 /* Custom widgets */
@@ -244,10 +278,10 @@ body:has(.panel-resizer.dragging) { cursor: col-resize; user-select: none; }
 
 /* A narrow canvas (a small screen, or the inspector open beside it): the mode bar leaves the toolbar's row, first for
    the top right corner and then for the bottom centre, so neither covers the other. */
-@container canvas (max-width: 900px) {
+@container canvas (max-width: 1320px) {
   .modebar { left: auto; right: 12px; transform: none; }
 }
-@container canvas (max-width: 600px) {
+@container canvas (max-width: 720px) {
   .modebar { top: auto; bottom: 12px; left: 50%; right: auto; transform: translateX(-50%); }
   .react-flow__minimap { display: none; }
 }
@@ -268,10 +302,10 @@ body:has(.panel-resizer.dragging) { cursor: col-resize; user-select: none; }
 
 /* Touch screens: the fixed controls grow to 44px targets. Buttons inside widgets scale with the canvas zoom instead. */
 @media (pointer: coarse) {
-  .toolbar button, .toolbar select { min-height: 44px; padding: 0 12px; }
+  .toolbar button, .toolbar .nf-select { min-height: 44px; padding: 0 12px; }
   .modebar button { width: 44px; height: 44px; }
   .react-flow__controls-button { width: 44px; height: 44px; }
-  .inspector select, .inspector .text-field, .inspector .filter, .copy-field button { min-height: 44px; }
+  .inspector .nf-select, .inspector .text-field, .inspector .filter, .copy-field button { min-height: 44px; }
   .chips button { min-height: 44px; min-width: 44px; }
   .checks label, .hl-list label { min-height: 44px; }
   .banner button { width: 44px; height: 44px; }

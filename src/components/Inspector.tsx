@@ -3,6 +3,7 @@ import { PALETTE } from "../lib/chart";
 import { useRendererNames } from "../lib/renderers";
 import { CustomSettings } from "./CustomWidget";
 import { CloseIcon } from "./Icon";
+import { Select as Menu, type SelectProps } from "./Select";
 import { useActions, useWidgetModel } from "../lib/model";
 import type { Aggregate, ChartConfig, ChartType, Widget } from "../types";
 
@@ -318,6 +319,6 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 }
 
 // A select named by its field's heading, so a screen reader says "Category axis (x)" and not just "popup button".
-function Select(props: React.SelectHTMLAttributes<HTMLSelectElement>) {
-  return <select aria-labelledby={useContext(FieldLabel)} {...props} />;
+function Select(props: SelectProps) {
+  return <Menu aria-labelledby={useContext(FieldLabel)} {...props} />;
 }

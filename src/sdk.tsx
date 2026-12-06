@@ -140,6 +140,8 @@ export function EChart({ option, onEvent, style }: {
 }
 
 export { EditableText } from "./components/EditableText";
+/** A drop-down menu in the canvas's own style. Use it as you would a <select>: same <option> children, same onChange. */
+export { Select } from "./components/Select";
 
 /** A scrollable area. Scrolling inside it scrolls its content instead of panning the canvas. */
 export function Scroll({ children, style, className }: { children: ReactNode; style?: React.CSSProperties; className?: string }) {

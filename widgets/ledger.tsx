@@ -4,7 +4,7 @@
 // the run. It reads the quarterly-spend-trend result: overall[] and byRegion{region: rows[]}, each row with quarter,
 // gross, net and returned, and optionally returned_share_pct and net_change_pct.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { EditableText, compact, defineWidget, full, toNumber, type Row } from "nf-canvas/sdk";
+import { EditableText, Select, compact, defineWidget, full, toNumber, type Row } from "nf-canvas/sdk";
 import "./_ledger.css";
 
 type Props = {
@@ -171,9 +171,9 @@ export default defineWidget<Props>({
     return (
       <div className="field">
         <h4>Region</h4>
-        <select aria-label="Region" value={regions.includes(props.region) ? props.region : "All"} onChange={(e) => setProps({ region: e.target.value })}>
+        <Select aria-label="Region" value={regions.includes(props.region) ? props.region : "All"} onChange={(e) => setProps({ region: e.target.value })}>
           {["All", ...regions].map((r) => <option key={r}>{r}</option>)}
-        </select>
+        </Select>
       </div>
     );
   },

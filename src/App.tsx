@@ -14,6 +14,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CloseIcon } from "./components/Icon";
 import { Inspector } from "./components/Inspector";
 import { PanelResizer, usePanelWidth } from "./components/PanelResizer";
+import { Select } from "./components/Select";
 import { HandLayer, ModeBar, useModes } from "./components/Modes";
 import { WidgetNode, type WidgetNodeType } from "./components/WidgetNode";
 import { deleteWidget, duplicateWidget, loadBoard, patchWidget, subscribe } from "./lib/api";
@@ -23,6 +24,7 @@ import type { ChartConfig, Widget } from "./types";
 const nodeTypes = { widget: WidgetNode };
 const VIEWPORT_KEY = "nf-canvas.viewport";
 const THEME_KEY = "nf-canvas.theme";
+const FOCUS_KEY = "nf-canvas.focus-on-select";
 type Theme = "system" | "light" | "dark";
 
 const toNode = (w: Widget, selected = false): WidgetNodeType => ({
@@ -54,6 +56,14 @@ function Canvas() {
   const dark = useDark(theme);
   const modes = useModes();
   const [panelWidth, setPanelWidth] = usePanelWidth();
+  // The page behind the app takes the theme too, so no light edge shows in dark mode.
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    document.documentElement.classList.toggle("light", !dark);
+  }, [dark]);
+  const [focusOnSelect, setFocusOnSelect] = useState(() => localStorage.getItem(FOCUS_KEY) === "true");
+  // A push from the terminal brings its own widget into view, so focusing it again is skipped.
+  const skipFocus = useRef<string | null>(null);
   const flow = useReactFlow();
   const flowRef = useRef(flow);
   flowRef.current = flow;
@@ -67,6 +77,7 @@ function Canvas() {
     return subscribe((e) => {
       if (e.type === "deleted") return setNodes((ns) => ns.filter((n) => n.id !== e.id));
       if (e.type === "created") {
+        skipFocus.current = e.widget.id;
         setNodes((ns) => [...ns.map((n) => ({ ...n, selected: false })), toNode(e.widget, true)]);
         // Bring a new widget into view, so a push from the terminal shows up where you are looking.
         const { x, y } = e.widget.position;
@@ -120,6 +131,24 @@ function Canvas() {
   }), [dark, modes.locked, save, setNodes, updateWidget]);
 
   const selected = nodes.find((n) => n.selected)?.data.widget;
+  const selectedCount = nodes.filter((n) => n.selected).length;
+
+  // With focus on select, picking one widget flies the view to it and pulses its outline once.
+  useEffect(() => {
+    const id = selectedCount === 1 ? selected?.id : undefined;
+    if (!focusOnSelect || !id) return;
+    if (skipFocus.current === id) { skipFocus.current = null; return; }
+    // Two frames, so the canvas has its new width once the settings panel opens beside it.
+    let raf = requestAnimationFrame(() => {
+      raf = requestAnimationFrame(() => {
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        void flowRef.current
+          .fitView({ nodes: [{ id }], padding: 0.12, maxZoom: 1.25, duration: reduce ? 0 : 650, interpolate: "smooth", ease: easeInOutCubic })
+          .then(() => { if (!reduce) pulse(id); });
+      });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [focusOnSelect, selected?.id, selectedCount]);
 
   return (
     <ActionsContext.Provider value={actions}>
@@ -175,11 +204,20 @@ function Canvas() {
             </span>
             <span className="muted" aria-live="polite">{loaded ? `${nodes.length} widget${nodes.length === 1 ? "" : "s"}` : error ? "Not loaded" : "Loading…"}</span>
             <button onClick={() => flow.fitView({ padding: 0.2, duration: motion(400), maxZoom: 1 })} disabled={!nodes.length}>Fit all</button>
-            <select aria-label="Theme" value={theme} onChange={(e) => { setTheme(e.target.value as Theme); localStorage.setItem(THEME_KEY, e.target.value); }}>
+            <button
+              type="button"
+              className="toggle"
+              aria-pressed={focusOnSelect}
+              title="When on, selecting a widget moves the view to centre it"
+              onClick={() => { const next = !focusOnSelect; setFocusOnSelect(next); localStorage.setItem(FOCUS_KEY, String(next)); }}
+            >
+              <span className="switch" aria-hidden="true" />Focus on select
+            </button>
+            <Select aria-label="Theme" value={theme} onChange={(e) => { setTheme(e.target.value as Theme); localStorage.setItem(THEME_KEY, e.target.value); }}>
               <option value="system">System theme</option>
               <option value="light">Light</option>
               <option value="dark">Dark</option>
-            </select>
+            </Select>
           </div>
 
           {modes.hand && <HandLayer />}
@@ -231,6 +269,20 @@ function EmptyState() {
       --question "How did spend move quarter over quarter?"`}</pre>
       <p className="muted">Or <code>nf runs show &lt;run id&gt; | nf-canvas push</code> for an earlier run. <code>nf-canvas --help</code> lists every command.</p>
     </div>
+  );
+}
+
+const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+// One soft ring that grows out from the focused widget and fades, so the eye lands on it.
+function pulse(id: string) {
+  const card = document.querySelector(`.react-flow__node[data-id="${CSS.escape(id)}"] > :first-child`);
+  card?.animate(
+    [
+      { boxShadow: "0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent)" },
+      { boxShadow: "0 0 0 14px color-mix(in srgb, var(--accent) 0%, transparent)" },
+    ],
+    { duration: 700, easing: "ease-out" },
   );
 }
 
