@@ -183,7 +183,7 @@ function Canvas() {
           {error && <div className="banner error">{error}</div>}
           {loaded && nodes.length === 0 && <EmptyState />}
         </div>
-        {selected && <Inspector key={selected.id} widget={selected} />}
+        {selected && <Inspector key={selected.id} widget={selected} onClose={() => setNodes((ns) => ns.map((n) => (n.selected ? { ...n, selected: false } : n)))} />}
       </div>
     </ActionsContext.Provider>
   );

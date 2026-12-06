@@ -18,12 +18,16 @@ const CHARTS: { id: ChartType; label: string }[] = [
 ];
 
 // The settings of the selected widget. Every change saves to the board at once, so another tab sees it too.
-export function Inspector({ widget }: { widget: Widget }) {
+export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void }) {
   const actions = useActions();
   const { datasets, ds, model } = useWidgetModel(widget, actions.dark);
   const [filter, setFilter] = useState("");
   const texts = (
     <>
+      <div className="inspector-head">
+        <h2>Widget settings</h2>
+        <button type="button" onClick={onClose} aria-label="Close widget settings" title="Close (Esc)">✕</button>
+      </div>
       <Field label="Title">
         <TextField value={widget.title} required onCommit={(t) => actions.setTitle(widget.id, t)} label="Title" />
       </Field>
@@ -51,7 +55,7 @@ export function Inspector({ widget }: { widget: Widget }) {
   );
   if (renderer) {
     return (
-      <aside className="inspector">
+      <aside className="inspector" aria-label="Widget settings">
         {texts}
         {rendererField}
         {datasets.length > 1 && (
@@ -68,7 +72,7 @@ export function Inspector({ widget }: { widget: Widget }) {
       </aside>
     );
   }
-  if (!ds || !model) return <aside className="inspector">{texts}{rendererField}<p className="muted">This widget's result has no table to draw.</p></aside>;
+  if (!ds || !model) return <aside className="inspector" aria-label="Widget settings">{texts}{rendererField}<p className="muted">This widget's result has no table to draw.</p></aside>;
 
   const cfg = model.config;
   const set = (patch: Partial<ChartConfig>) => actions.setConfig(widget.id, { ...widget.config, ...patch });
@@ -78,7 +82,7 @@ export function Inspector({ widget }: { widget: Widget }) {
   const cats = model.categories.filter((c) => c.toLowerCase().includes(filter.toLowerCase()));
 
   return (
-    <aside className="inspector">
+    <aside className="inspector" aria-label="Widget settings">
       {texts}
       {rendererField}
 
@@ -294,7 +298,7 @@ function JsonField({ value, onCommit }: { value: Record<string, unknown>; onComm
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <section className="field">
-      <h4>{label}</h4>
+      <h3>{label}</h3>
       {children}
     </section>
   );
