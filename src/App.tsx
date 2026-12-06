@@ -68,7 +68,7 @@ function Canvas() {
         // Bring a new widget into view, so a push from the terminal shows up where you are looking.
         const { x, y } = e.widget.position;
         const f = flowRef.current;
-        f.setCenter(x + e.widget.size.width / 2, y + e.widget.size.height / 2, { zoom: Math.max(f.getZoom(), 0.8), duration: 600 });
+        f.setCenter(x + e.widget.size.width / 2, y + e.widget.size.height / 2, { zoom: Math.max(f.getZoom(), 0.8), duration: motion(600) });
         return;
       }
       if (!e.own) setNodes((ns) => ns.map((n) => (n.id === e.widget.id ? toNode(e.widget, n.selected) : n)));
@@ -171,7 +171,7 @@ function Canvas() {
               {live ? "live" : "offline"}
             </span>
             <span className="muted" aria-live="polite">{loaded ? `${nodes.length} widget${nodes.length === 1 ? "" : "s"}` : error ? "Not loaded" : "Loading…"}</span>
-            <button onClick={() => flow.fitView({ padding: 0.2, duration: 400, maxZoom: 1 })} disabled={!nodes.length}>Fit all</button>
+            <button onClick={() => flow.fitView({ padding: 0.2, duration: motion(400), maxZoom: 1 })} disabled={!nodes.length}>Fit all</button>
             <select aria-label="Theme" value={theme} onChange={(e) => { setTheme(e.target.value as Theme); localStorage.setItem(THEME_KEY, e.target.value); }}>
               <option value="system">System theme</option>
               <option value="light">Light</option>
@@ -225,6 +225,9 @@ function EmptyState() {
     </div>
   );
 }
+
+// Animations of the view last this long, or no time at all when the system asks for reduced motion.
+const motion = (ms: number) => (matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : ms);
 
 function useDark(theme: Theme) {
   const query = "(prefers-color-scheme: dark)";
