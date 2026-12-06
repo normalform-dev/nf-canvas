@@ -201,3 +201,8 @@ textarea.edit-field.question { font-size: 12px; line-height: 1.35; overflow: hid
 .widget-loading .grip-fill { position: absolute; inset: 0; cursor: grab; }
 /* The floating bar sits above the box, so a hovered or selected frameless widget rises above its neighbours. */
 .react-flow__node:has(.widget-frameless:hover), .react-flow__node:has(.widget-frameless.selected) { z-index: 1000 !important; }
+
+.copy-field { display: flex; gap: 6px; }
+.copy-field .text-field { flex: 1; min-width: 0; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
+.copy-field button { padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
+.copy-field button:hover { border-color: var(--accent); }

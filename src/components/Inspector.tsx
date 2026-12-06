@@ -30,6 +30,9 @@ export function Inspector({ widget }: { widget: Widget }) {
       <Field label="Description">
         <TextField value={widget.question ?? ""} multiline placeholder="What this widget answers" onCommit={(q) => actions.setDescription(widget.id, q)} label="Description" />
       </Field>
+      <Field label="Widget ID">
+        <CopyField value={widget.id} />
+      </Field>
     </>
   );
   const renderer = widget.config.renderer;
@@ -204,6 +207,22 @@ export function Inspector({ widget }: { widget: Widget }) {
         </Field>
       )}
     </aside>
+  );
+}
+
+// The widget's id, read-only, with a button that copies it for the command line (nf-canvas show <id>).
+function CopyField({ value }: { value: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => { setCopied(false); }, [value]);
+  const copy = () => navigator.clipboard.writeText(value).then(() => {
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  });
+  return (
+    <div className="copy-field">
+      <input className="text-field" readOnly value={value} aria-label="Widget ID" onFocus={(e) => e.currentTarget.select()} />
+      <button type="button" onClick={copy}>{copied ? "Copied" : "Copy"}</button>
+    </div>
   );
 }
 
