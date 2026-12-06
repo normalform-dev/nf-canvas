@@ -139,7 +139,7 @@ export const WidgetNode = memo(function WidgetNode({ data, selected }: NodeProps
         {tab === "data" && ds && (
           <DataTable ds={ds} xColumn={model?.config.x} highlight={highlight} onHoverCategory={() => {}} />
         )}
-        {tab === "json" && <pre className="json nodrag nopan nowheel">{JSON.stringify(widget.result, null, 2)}</pre>}
+        {tab === "json" && <pre className="json nodrag nopan nowheel" tabIndex={0} aria-label="Raw JSON result">{JSON.stringify(widget.result, null, 2)}</pre>}
         {tab === "source" && <Source widget={widget} />}
       </div>
     </div>

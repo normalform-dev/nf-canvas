@@ -38,9 +38,15 @@ export function DataTable({ ds, xColumn, highlight, onHoverCategory }: Props) {
         <thead>
           <tr>
             {ds.columns.map((c) => (
-              <th key={c.name} className={c.kind === "number" ? "num" : ""} onClick={() => toggle(c.name)} title={`${c.kind} · ${c.distinct} distinct`}>
-                {c.name}
-                <span className="sort">{sort?.col === c.name ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</span>
+              <th
+                key={c.name}
+                className={c.kind === "number" ? "num" : ""}
+                aria-sort={sort?.col === c.name ? (sort.dir === 1 ? "ascending" : "descending") : undefined}
+              >
+                <button type="button" onClick={() => toggle(c.name)} title={`${c.kind} · ${c.distinct} distinct. Click to sort`}>
+                  {c.name}
+                  <span className="sort" aria-hidden="true">{sort?.col === c.name ? (sort.dir === 1 ? " ▲" : " ▼") : ""}</span>
+                </button>
               </th>
             ))}
           </tr>
