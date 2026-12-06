@@ -250,3 +250,14 @@ textarea.edit-field.question { font-size: 12px; line-height: 1.35; overflow: hid
   .inspector-head { position: sticky; top: -14px; z-index: 1; margin: -14px -16px 12px; padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--hair); }
   .inspector-head button { width: 44px; height: 44px; }
 }
+
+/* Touch screens: the fixed controls grow to 44px targets. Buttons inside widgets scale with the canvas zoom instead. */
+@media (pointer: coarse) {
+  .toolbar button, .toolbar select { min-height: 44px; padding: 0 12px; }
+  .modebar button { width: 44px; height: 44px; }
+  .react-flow__controls-button { width: 44px; height: 44px; }
+  .inspector select, .inspector .text-field, .inspector .filter, .copy-field button { min-height: 44px; }
+  .chips button { min-height: 44px; min-width: 44px; }
+  .checks label, .hl-list label { min-height: 44px; }
+  .banner button { width: 44px; height: 44px; }
+}
