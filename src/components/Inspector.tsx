@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useId, useRef, useState } from "r
 import { PALETTE } from "../lib/chart";
 import { useRendererNames } from "../lib/renderers";
 import { CustomSettings } from "./CustomWidget";
+import { CloseIcon } from "./Icon";
 import { useActions, useWidgetModel } from "../lib/model";
 import type { Aggregate, ChartConfig, ChartType, Widget } from "../types";
 
@@ -26,7 +27,7 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
     <>
       <div className="inspector-head">
         <h2>Widget settings</h2>
-        <button type="button" onClick={onClose} aria-label="Close widget settings" title="Close (Esc)">✕</button>
+        <button type="button" onClick={onClose} aria-label="Close widget settings" title="Close (Esc)"><CloseIcon /></button>
       </div>
       <Field label="Title">
         <TextField value={widget.title} required onCommit={(t) => actions.setTitle(widget.id, t)} label="Title" />
@@ -55,7 +56,7 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
   );
   if (renderer) {
     return (
-      <aside className="inspector" aria-label="Widget settings">
+      <div className="inspector">
         {texts}
         {rendererField}
         {datasets.length > 1 && (
@@ -69,10 +70,10 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
         <Field label="Props (JSON)">
           <JsonField value={widget.config.props ?? {}} onCommit={(props) => actions.setConfig(widget.id, { ...widget.config, props })} />
         </Field>
-      </aside>
+      </div>
     );
   }
-  if (!ds || !model) return <aside className="inspector" aria-label="Widget settings">{texts}{rendererField}<p className="muted">This widget's result has no table to draw.</p></aside>;
+  if (!ds || !model) return <div className="inspector">{texts}{rendererField}<p className="muted">This widget's result has no table to draw.</p></div>;
 
   const cfg = model.config;
   const set = (patch: Partial<ChartConfig>) => actions.setConfig(widget.id, { ...widget.config, ...patch });
@@ -82,7 +83,7 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
   const cats = model.categories.filter((c) => c.toLowerCase().includes(filter.toLowerCase()));
 
   return (
-    <aside className="inspector" aria-label="Widget settings">
+    <div className="inspector">
       {texts}
       {rendererField}
 
@@ -210,7 +211,7 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
           {highlight.size > 0 && <button className="link" onClick={() => set({ highlight: [] })}>Clear highlight</button>}
         </Field>
       )}
-    </aside>
+    </div>
   );
 }
 

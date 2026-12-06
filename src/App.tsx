@@ -11,7 +11,9 @@ import {
   useReactFlow,
 } from "@xyflow/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CloseIcon } from "./components/Icon";
 import { Inspector } from "./components/Inspector";
+import { PanelResizer, usePanelWidth } from "./components/PanelResizer";
 import { HandLayer, ModeBar, useModes } from "./components/Modes";
 import { WidgetNode, type WidgetNodeType } from "./components/WidgetNode";
 import { deleteWidget, duplicateWidget, loadBoard, patchWidget, subscribe } from "./lib/api";
@@ -51,6 +53,7 @@ function Canvas() {
   const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(THEME_KEY) as Theme) ?? "system");
   const dark = useDark(theme);
   const modes = useModes();
+  const [panelWidth, setPanelWidth] = usePanelWidth();
   const flow = useReactFlow();
   const flowRef = useRef(flow);
   flowRef.current = flow;
@@ -184,12 +187,17 @@ function Canvas() {
           {error && (
             <div className="banner error" role="alert">
               <span>{error}</span>
-              <button type="button" onClick={() => setError(null)} aria-label="Dismiss this message">✕</button>
+              <button type="button" onClick={() => setError(null)} aria-label="Dismiss this message"><CloseIcon /></button>
             </div>
           )}
           {loaded && nodes.length === 0 && <EmptyState />}
         </main>
-        {selected && <Inspector key={selected.id} widget={selected} onClose={() => setNodes((ns) => ns.map((n) => (n.selected ? { ...n, selected: false } : n)))} />}
+        {selected && (
+          <aside className="inspector-dock" aria-label="Widget settings" style={{ "--panel-width": `${panelWidth}px` } as React.CSSProperties}>
+            <PanelResizer width={panelWidth} onResize={setPanelWidth} />
+            <Inspector key={selected.id} widget={selected} onClose={() => setNodes((ns) => ns.map((n) => (n.selected ? { ...n, selected: false } : n)))} />
+          </aside>
+        )}
       </div>
     </ActionsContext.Provider>
   );
