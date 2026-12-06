@@ -126,8 +126,10 @@ export const WidgetNode = memo(function WidgetNode({ data, selected }: NodeProps
             <Chart ref={chartRef} option={model!.option} categories={model!.categories} dark={actions.dark} onCategoryClick={toggleHighlight} />
           ) : (
             <div className="empty-chart">
-              {model?.config.chart === "table" ? "This widget is set to show a table." : "Nothing to draw: pick a category and a numeric measure in the inspector."}
-              {ds && <DataTable ds={ds} xColumn={model?.config.x} highlight={highlight} onHoverCategory={() => {}} />}
+              {ds && ds.rows.length === 0
+                ? "This result has no rows, so there is nothing to draw."
+                : model?.config.chart === "table" ? "This widget is set to show a table." : "Nothing to draw: pick a category and a numeric measure in the inspector."}
+              {ds && ds.rows.length > 0 && <DataTable ds={ds} xColumn={model?.config.x} highlight={highlight} onHoverCategory={() => {}} />}
             </div>
           ))}
         {tab === "split" && !renderer && ds && (

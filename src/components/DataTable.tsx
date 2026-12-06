@@ -32,6 +32,8 @@ export function DataTable({ ds, xColumn, highlight, onHoverCategory }: Props) {
   const toggle = (col: string) =>
     setSort((s) => (s?.col !== col ? { col, dir: 1 } : s.dir === 1 ? { col, dir: -1 } : null));
 
+  if (ds.rows.length === 0) return <div className="table-wrap empty-rows">This result has no rows.</div>;
+
   return (
     <div className="table-wrap nodrag nopan nowheel">
       <table>

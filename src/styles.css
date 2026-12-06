@@ -119,6 +119,7 @@ textarea.edit-field.question { font-size: 12px; line-height: 1.35; overflow: hid
 .split { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .split .chart { flex: 3; }
 .split .table-wrap { flex: 2; border-top: 1px solid var(--hair); }
+.table-wrap.empty-rows { padding: 12px; color: var(--muted); }
 .empty-chart { padding: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 8px; min-height: 0; flex: 1; }
 
 /* Table */

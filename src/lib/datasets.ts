@@ -21,6 +21,7 @@ export interface Dataset {
 
 const isPlainObject = (v: unknown): v is Row => !!v && typeof v === "object" && !Array.isArray(v);
 const isRowList = (v: unknown): v is Row[] => Array.isArray(v) && v.length > 0 && v.every(isPlainObject);
+const isEmptyList = (v: unknown): v is [] => Array.isArray(v) && v.length === 0;
 const isScalar = (v: unknown) => v === null || ["string", "number", "boolean"].includes(typeof v);
 
 // A decimal arrives from nf as a string, such as "1824050.66", so a numeric string counts as a number.
@@ -50,6 +51,11 @@ export function findDatasets(result: unknown): Dataset[] {
 
 function walk(node: unknown, path: string, out: Dataset[], depth: number) {
   if (depth > 6) return;
+  // An empty list is a table with no rows, such as a query that matched nothing, not a value to show as "[]".
+  if (isEmptyList(node)) {
+    out.push(build(path, path || "result", []));
+    return;
+  }
   if (isRowList(node)) {
     out.push(build(path, path || "result", node.map(flattenScalars)));
     // A list whose rows each hold a list of rows, such as quarters[].items, also yields the inner lists flattened,
@@ -72,7 +78,7 @@ function walk(node: unknown, path: string, out: Dataset[], depth: number) {
     const entries = Object.entries(node);
     // A record whose values are all lists of rows, such as byRegion: { North: [...], South: [...] }, becomes one
     // table with the key as a column named "group".
-    if (entries.length > 1 && entries.every(([, v]) => isRowList(v))) {
+    if (entries.length > 1 && entries.every(([, v]) => isRowList(v) || isEmptyList(v)) && entries.some(([, v]) => isRowList(v))) {
       const rows: Row[] = [];
       for (const [k, list] of entries) for (const r of list as Row[]) rows.push({ group: k, ...flattenScalars(r) });
       out.push(build(path, `${path || "result"} (by key)`, rows));
