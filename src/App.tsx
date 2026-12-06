@@ -158,7 +158,7 @@ function Canvas() {
           >
             <Background variant={BackgroundVariant.Dots} gap={24} size={1.2} />
             <Controls showInteractive={false} />
-            <MiniMap pannable zoomable nodeBorderRadius={8} />
+            {nodes.length > 0 && <MiniMap pannable zoomable nodeBorderRadius={8} ariaLabel="Mini-map of the canvas" />}
           </ReactFlow>
           <ResizeSaver nodes={nodes} onSettled={(id, size, position) => {
             updateWidget(id, (w) => ({ ...w, size, position }));
