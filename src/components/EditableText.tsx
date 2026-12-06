@@ -70,7 +70,7 @@ export function EditableText({ value, onCommit, placeholder, showPlaceholder = t
       title={empty ? `Double-click to add a ${label.toLowerCase()}` : `${value}\n\nDouble-click to edit`}
       role="button"
       tabIndex={0}
-      aria-label={`${label}: ${value || "empty"}. Press Enter to edit`}
+      aria-label={empty ? `${label}: ${placeholder}. Press Enter to edit` : `${label}: ${value}. Press Enter to edit`}
       onKeyDown={(e) => { if (e.key === "Enter" && e.target === e.currentTarget) { e.preventDefault(); setEditing(true); } }}
     >
       {empty ? placeholder : value}
