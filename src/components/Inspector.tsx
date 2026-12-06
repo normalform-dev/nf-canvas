@@ -267,6 +267,7 @@ function JsonField({ value, onCommit }: { value: Record<string, unknown>; onComm
   const [draft, setDraft] = useState(text);
   const [bad, setBad] = useState<string | null>(null);
   const focused = useRef(false);
+  const errorId = useId();
   useEffect(() => { if (!focused.current) { setDraft(text); setBad(null); } }, [text]);
   return (
     <>
@@ -275,6 +276,8 @@ function JsonField({ value, onCommit }: { value: Record<string, unknown>; onComm
         value={draft}
         spellCheck={false}
         aria-label="Props as JSON"
+        aria-invalid={!!bad}
+        aria-describedby={bad ? errorId : undefined}
         onFocus={() => { focused.current = true; }}
         onChange={(e) => setDraft(e.target.value)}
         onKeyDown={(e) => e.stopPropagation()}
@@ -290,7 +293,12 @@ function JsonField({ value, onCommit }: { value: Record<string, unknown>; onComm
           }
         }}
       />
-      {bad && <p className="field-error">{bad}. Nothing was saved.</p>}
+      {bad && (
+        <p className="field-error" id={errorId} role="alert">
+          Nothing was saved. Props must be a JSON object, with names and text in double quotes, such as{" "}
+          <code>{'{"region": "West"}'}</code>. The parser said: {bad.replace(/\.$/, "")}.
+        </p>
+      )}
     </>
   );
 }

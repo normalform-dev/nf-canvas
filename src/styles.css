@@ -204,8 +204,9 @@ textarea.edit-field.question { font-size: 12px; line-height: 1.35; overflow: hid
 .custom-error { padding: 12px; color: var(--ink); overflow: auto; height: 100%; }
 .custom-error pre { white-space: pre-wrap; background: var(--warn-bg); color: var(--warn); padding: 8px; border-radius: 6px; }
 .json-field { width: 100%; min-height: 120px; font-family: ui-monospace, Menlo, monospace; font-size: 12px; padding: 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink); resize: vertical; }
-.json-field.bad { border-color: #dc3c3d; }
-.field-error { color: #dc3c3d; font-size: 12px; margin: 4px 0 0; }
+.json-field.bad { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
+.field-error { color: var(--danger); font-size: 12px; line-height: 1.4; margin: 4px 0 0; }
+.field-error code { font-size: 11px; }
 
 /* Frameless custom widgets draw their own card; the canvas adds only a floating bar. */
 .widget-frameless { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; }
