@@ -37,7 +37,14 @@ export function toNumber(v: unknown): number | null {
 export function findDatasets(result: unknown): Dataset[] {
   const out: Dataset[] = [];
   walk(result, "", out, 0);
-  if (out.length === 0 && result !== undefined) {
+  // An empty list counts as an empty table only when the result has nothing else to show: beside a real table it adds
+  // nothing, and beside scalar fields, such as {"total": 3, "items": []}, those fields show as one row, as before.
+  const filled = out.filter((d) => d.rows.length > 0);
+  if (filled.length) return filled;
+  const scalars = isPlainObject(result) && Object.values(result).some((v) => v === null || typeof v !== "object");
+  if (out.length && !scalars) return out;
+  out.length = 0;
+  if (result !== undefined) {
     // A scalar, a list of scalars, or an object of scalars still shows as a table of one column or one row.
     const rows: Row[] = Array.isArray(result)
       ? result.map((value) => ({ value }))
