@@ -21,7 +21,8 @@ export async function patchWidget(id: string, patch: Partial<Pick<Widget, "title
 }
 
 export async function deleteWidget(id: string) {
-  await fetch(`/api/widgets/${id}`, { method: "DELETE", headers });
+  // keepalive lets a delete that is sent as the tab closes still reach the server.
+  await fetch(`/api/widgets/${id}`, { method: "DELETE", headers, keepalive: true });
 }
 
 export async function duplicateWidget(id: string) {

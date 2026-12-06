@@ -68,6 +68,11 @@ function Canvas() {
   const flowRef = useRef(flow);
   flowRef.current = flow;
   const savedViewport = useRef<Viewport | null>(JSON.parse(localStorage.getItem(VIEWPORT_KEY) ?? "null"));
+  const nodesRef = useRef(nodes);
+  nodesRef.current = nodes;
+  // A deleted widget leaves the board at once but reaches the server only when its undo message ends.
+  const trash = useRef<{ nodes: WidgetNodeType[]; timer: ReturnType<typeof setTimeout> } | null>(null);
+  const [deletedCount, setDeletedCount] = useState(0);
   const pending = useRef(new Map<string, { timer: ReturnType<typeof setTimeout>; patch: Parameters<typeof patchWidget>[1] }>());
 
   useEffect(() => {
@@ -97,10 +102,56 @@ function Canvas() {
     const merged = { ...prev?.patch, ...patch };
     const timer = setTimeout(() => {
       pending.current.delete(id);
-      patchWidget(id, merged).then(() => setError(null), (e) => setError(`Not saved: ${String(e.message ?? e)} The board kept its earlier setting; reload the page to see it.`));
+      patchWidget(id, merged).then(
+        () => setError(null),
+        (e) => {
+          setError(`Not saved: ${String(e.message ?? e)} The widget shows its saved setting again.`);
+          // Put back what the board holds, so the screen never shows a setting that was refused.
+          loadBoard().then((b) => {
+            const saved = b.widgets.find((w) => w.id === id);
+            if (saved) setNodes((ns) => ns.map((n) => (n.id === id ? toNode(saved, n.selected) : n)));
+          }, () => {});
+        },
+      );
     }, delay);
     pending.current.set(id, { timer, patch: merged });
   }, []);
+
+  // Sends the deletes that are waiting, and ends their undo message.
+  const emptyTrash = useCallback(() => {
+    const t = trash.current;
+    if (!t) return;
+    clearTimeout(t.timer);
+    trash.current = null;
+    setDeletedCount(0);
+    t.nodes.forEach((n) => void deleteWidget(n.id));
+  }, []);
+  const throwAway = useCallback((removed: WidgetNodeType[]) => {
+    if (!removed.length) return;
+    emptyTrash();
+    trash.current = { nodes: removed, timer: setTimeout(emptyTrash, 6000) };
+    setDeletedCount(removed.length);
+  }, [emptyTrash]);
+  const undoDelete = useCallback(() => {
+    const t = trash.current;
+    if (!t) return;
+    clearTimeout(t.timer);
+    trash.current = null;
+    setDeletedCount(0);
+    setNodes((ns) => [...ns, ...t.nodes.filter((r) => !ns.some((n) => n.id === r.id)).map((n) => ({ ...n, selected: false }))]);
+  }, [setNodes]);
+  useEffect(() => {
+    // ⌘Z or Ctrl+Z undoes a delete while its message shows, unless the focus is in a text field.
+    const onKey = (e: KeyboardEvent) => {
+      if (!trash.current || !(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== "z" || e.shiftKey) return;
+      if ((e.target as HTMLElement).closest?.("input, textarea, [contenteditable=true]")) return;
+      e.preventDefault();
+      undoDelete();
+    };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pagehide", emptyTrash);
+    return () => { window.removeEventListener("keydown", onKey); window.removeEventListener("pagehide", emptyTrash); };
+  }, [undoDelete, emptyTrash]);
 
   const updateWidget = useCallback((id: string, fn: (w: Widget) => Widget) => {
     let next: Widget | undefined;
@@ -124,11 +175,11 @@ function Canvas() {
       save(id, { question }, 0);
     },
     remove(id) {
+      throwAway(nodesRef.current.filter((n) => n.id === id));
       setNodes((ns) => ns.filter((n) => n.id !== id));
-      void deleteWidget(id);
     },
     duplicate(id) { void duplicateWidget(id); },
-  }), [dark, modes.locked, save, setNodes, updateWidget]);
+  }), [dark, modes.locked, save, setNodes, updateWidget, throwAway]);
 
   const selected = nodes.find((n) => n.selected)?.data.widget;
   const selectedCount = nodes.filter((n) => n.selected).length;
@@ -170,8 +221,7 @@ function Canvas() {
               updateWidget(n.id, (w) => ({ ...w, position }));
               save(n.id, { position }, 0);
             })}
-            onNodesDelete={(deleted) => deleted.forEach((n) => void deleteWidget(n.id))}
-            proOptions={{ hideAttribution: true }}
+            onNodesDelete={throwAway}
             // Selection mode: drag the background to select several widgets, pan with the middle or right button.
             // The hand pans through HandLayer, and Space is handled by useModes, so React Flow's own key is off.
             selectionOnDrag={!modes.hand}
@@ -228,7 +278,13 @@ function Canvas() {
               <button type="button" onClick={() => setError(null)} aria-label="Dismiss this message"><CloseIcon /></button>
             </div>
           )}
-          {loaded && nodes.length === 0 && <EmptyState />}
+          {loaded && nodes.length === 0 && !deletedCount && <EmptyState />}
+          {deletedCount > 0 && (
+            <div className="toast" role="status">
+              <span>{deletedCount === 1 ? "Widget deleted" : `${deletedCount} widgets deleted`}</span>
+              <button type="button" onClick={undoDelete} aria-keyshortcuts="Meta+Z Control+Z">Undo</button>
+            </div>
+          )}
         </main>
         {selected && (
           <aside className="inspector-dock" aria-label="Widget settings" style={{ "--panel-width": `${panelWidth}px` } as React.CSSProperties}>

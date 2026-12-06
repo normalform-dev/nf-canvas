@@ -88,6 +88,21 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1
 .toolbar button:hover, .widget-actions button:hover, .tabs button:hover, .chips button:hover { background: var(--wash); }
 button:disabled { opacity: 0.4; cursor: default; }
 .toolbar h1 { margin: 0; font-size: inherit; font-weight: 700; }
+/* The undo message after a delete, at the bottom centre; on a narrow canvas it sits above the tool bar. */
+.toast { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 8; display: flex; align-items: center; gap: 14px;
+  padding: 8px 8px 8px 14px; border-radius: 10px; background: var(--ink); color: var(--surface); box-shadow: var(--shadow);
+  white-space: nowrap; animation: nf-toast-in 160ms ease-out; }
+.toast button { border: 0; border-radius: 6px; padding: 4px 10px; background: color-mix(in srgb, var(--surface) 16%, transparent); color: inherit; font-weight: 600; cursor: pointer; }
+.toast button:hover { background: color-mix(in srgb, var(--surface) 26%, transparent); }
+.toast button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@keyframes nf-toast-in { from { opacity: 0; transform: translate(-50%, 6px); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
+@container canvas (max-width: 720px) { .toast { bottom: 76px; } }
+/* React Flow's attribution sits in the bottom-right corner, so the mini-map rises above it. */
+.react-flow__panel.react-flow__minimap { margin-bottom: 26px; }
+.react-flow__attribution { background: transparent; }
+.react-flow__attribution a { color: var(--muted); }
+
 /* An on/off setting in the toolbar: a small switch before its label. */
 .toolbar .toggle { display: inline-flex; align-items: center; gap: 6px; }
 .toolbar .toggle .switch { position: relative; width: 22px; height: 12px; border-radius: 6px; background: var(--axis); transition: background 150ms; flex-shrink: 0; }
