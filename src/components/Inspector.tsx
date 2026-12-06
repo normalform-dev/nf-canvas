@@ -81,7 +81,7 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
   const numeric = ds.columns.filter((c) => c.kind === "number");
   const palette = actions.dark ? PALETTE.dark : PALETTE.light;
   const highlight = new Set(cfg.highlight ?? []);
-  const cats = model.categories.filter((c) => c.toLowerCase().includes(filter.toLowerCase()));
+  const cats = model.allCategories.filter((c) => c.toLowerCase().includes(filter.toLowerCase()));
 
   return (
     <div className="inspector">
@@ -191,8 +191,8 @@ export function Inspector({ widget, onClose }: { widget: Widget; onClose(): void
       )}
 
       {cfg.chart !== "table" && (
-        <Field label={`Highlight (${highlight.size} of ${model.categories.length}) — or click a mark`}>
-          {model.categories.length > 12 && <input className="filter" placeholder="Filter categories…" aria-label="Filter categories" autoComplete="off" value={filter} onChange={(e) => setFilter(e.target.value)} />}
+        <Field label={`Highlight (${highlight.size} of ${model.allCategories.length}) — or click a mark`}>
+          {model.allCategories.length > 12 && <input className="filter" placeholder="Filter categories…" aria-label="Filter categories" autoComplete="off" value={filter} onChange={(e) => setFilter(e.target.value)} />}
           <div className="hl-list">
             {cats.map((c) => (
               <label key={c}>

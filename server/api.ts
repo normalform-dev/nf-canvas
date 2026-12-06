@@ -233,7 +233,7 @@ class BoardStore {
       else if (ds) {
         const model = buildChart(ds, { ...config, highlight: [] }, false);
         const x = model.config.x;
-        keep = new Set(model.categories.length ? model.categories : x ? ds.rows.map((r) => String(r[x])) : []);
+        keep = new Set(model.allCategories.length ? model.allCategories : x ? ds.rows.map((r) => String(r[x])) : []);
       }
       if (keep?.size) {
         dropped = config.highlight.filter((h) => !keep.has(h));
@@ -438,7 +438,7 @@ function validateConfig(w: Widget, c: ChartConfig) {
     const unknown = c.highlight.filter((h) => !values.has(h));
     if (unknown.length && values.size) throw new HttpError(400, `highlight: no value ${unknown.map((u) => JSON.stringify(u)).join(", ")} in any column of table ${JSON.stringify(ds?.path ?? "")}`);
   } else if (model && c.highlight?.length) {
-    const cats = model.categories;
+    const cats = model.allCategories;
     const unknown = c.highlight.filter((h) => !cats.includes(h));
     if (unknown.length && cats.length) {
       const shown = cats.length > 40 ? `${cats.slice(0, 40).join(", ")}, … (${cats.length} in all)` : cats.join(", ");

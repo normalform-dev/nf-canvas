@@ -23,7 +23,10 @@ const OTHER = "Other";
 
 export interface ChartModel {
   config: Required<Pick<ChartConfig, "chart" | "aggregate" | "sort">> & ChartConfig & { y: string[] };
+  /** The categories the chart draws, in axis order. */
   categories: string[];
+  /** Every category in the data, including any a long bar chart leaves out; highlights may name any of them. */
+  allCategories: string[];
   series: { key: string; color: string }[];
   option: EChartsOption;
 }
@@ -47,7 +50,7 @@ export function buildChart(ds: Dataset, cfg: ChartConfig, dark: boolean): ChartM
   const palette = dark ? PALETTE.dark : PALETTE.light;
   const xCol = config.x;
   if (!xCol || config.y.length === 0 || config.chart === "table") {
-    return { config, categories: [], series: [], option: {} };
+    return { config, categories: [], allCategories: [], series: [], option: {} };
   }
 
   // Group raw values by series and category, in the order the rows first show them.
@@ -86,8 +89,10 @@ export function buildChart(ds: Dataset, cfg: ChartConfig, dark: boolean): ChartM
   const raw = (key: string, cat: string) => aggregate(cells.get(key)?.get(cat) ?? [], config.aggregate);
   const total = (cat: string) => keys.reduce((a, k) => a + Math.abs(raw(k, cat) ?? 0), 0);
   // Past 30 categories a bar chart draws the 20 largest, in their usual order, and says so under the plot. The rest are
-  // not folded into one "Other" bar, because their sum would dwarf every real bar. The table view has every row.
-  const shown = config.chart.startsWith("bar") && categories.length > MAX_BARS
+  // not folded into one "Other" bar, because their sum would dwarf every real bar. The table view has every row. Dates
+  // are never cut, because a time axis with gaps would misread as a trend.
+  const temporalX = ds.columns.find((c) => c.name === xCol)?.kind === "temporal";
+  const shown = config.chart.startsWith("bar") && !temporalX && categories.length > MAX_BARS
     ? (() => { const keep = new Set([...categories].sort((a, b) => total(b) - total(a)).slice(0, KEEP_BARS)); return categories.filter((c) => keep.has(c)); })()
     : categories;
   const value = raw;
@@ -104,7 +109,8 @@ export function buildChart(ds: Dataset, cfg: ChartConfig, dark: boolean): ChartM
     config.chart === "pie"
       ? pieOption(sorted, keys[0], value, config, ink, palette, dim)
       : cartesianOption(sorted, keys, value, config, ink, colorOf, dim, ds, highlight, note);
-  return { config, categories: sorted, series, option };
+  const allCategories = shown === categories ? sorted : sortCategories(categories, config.sort, (cat) => keys.reduce((a, k) => a + (value(k, cat) ?? 0), 0));
+  return { config, categories: sorted, allCategories, series, option };
 }
 
 function cartesianOption(
