@@ -64,6 +64,21 @@ function Canvas() {
   const [focusOnSelect, setFocusOnSelect] = useState(() => localStorage.getItem(FOCUS_KEY) === "true");
   // A push from the terminal brings its own widget into view, so focusing it again is skipped.
   const skipFocus = useRef<string | null>(null);
+  // A mouse press selects a widget before React Flow knows whether it starts a drag, so the fly waits for the release.
+  const pointerDown = useRef(false);
+  const dragged = useRef(false);
+  useEffect(() => {
+    const down = () => { pointerDown.current = true; dragged.current = false; };
+    const up = () => { pointerDown.current = false; };
+    window.addEventListener("pointerdown", down, true);
+    window.addEventListener("pointerup", up, true);
+    window.addEventListener("pointercancel", up, true);
+    return () => {
+      window.removeEventListener("pointerdown", down, true);
+      window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", up, true);
+    };
+  }, []);
   const flow = useReactFlow();
   const flowRef = useRef(flow);
   flowRef.current = flow;
@@ -189,16 +204,23 @@ function Canvas() {
     const id = selectedCount === 1 ? selected?.id : undefined;
     if (!focusOnSelect || !id) return;
     if (skipFocus.current === id) { skipFocus.current = null; return; }
+    let raf = 0;
     // Two frames, so the canvas has its new width once the settings panel opens beside it.
-    let raf = requestAnimationFrame(() => {
+    const fly = () => {
       raf = requestAnimationFrame(() => {
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        void flowRef.current
-          .fitView({ nodes: [{ id }], padding: 0.12, maxZoom: 1.25, duration: reduce ? 0 : 650, interpolate: "smooth", ease: easeInOutCubic })
-          .then(() => { if (!reduce) pulse(id); });
+        raf = requestAnimationFrame(() => {
+          const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          void flowRef.current
+            .fitView({ nodes: [{ id }], padding: 0.12, maxZoom: 1.25, duration: reduce ? 0 : 650, interpolate: "smooth", ease: easeInOutCubic })
+            .then(() => { if (!reduce) pulse(id); });
+        });
       });
-    });
-    return () => cancelAnimationFrame(raf);
+    };
+    // A widget picked up to be moved stays where the person drops it.
+    const release = () => { if (!dragged.current) fly(); };
+    if (pointerDown.current) window.addEventListener("pointerup", release, { once: true });
+    else fly();
+    return () => { cancelAnimationFrame(raf); window.removeEventListener("pointerup", release); };
   }, [focusOnSelect, selected?.id, selectedCount]);
 
   return (
@@ -216,6 +238,7 @@ function Canvas() {
             fitView={!savedViewport.current}
             fitViewOptions={{ padding: 0.2, maxZoom: 1 }}
             onMoveEnd={(_, vp) => localStorage.setItem(VIEWPORT_KEY, JSON.stringify(vp))}
+            onNodeDragStart={() => { dragged.current = true; }}
             onNodeDragStop={(_, __, moved) => moved.forEach((n) => {
               const position = { x: Math.round(n.position.x), y: Math.round(n.position.y) };
               updateWidget(n.id, (w) => ({ ...w, position }));
