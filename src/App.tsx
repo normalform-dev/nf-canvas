@@ -121,7 +121,7 @@ function Canvas() {
   return (
     <ActionsContext.Provider value={actions}>
       <div className={`app${dark ? " dark" : ""}${modes.hand ? " mode-hand" : ""}`}>
-        <div className="canvas">
+        <main className="canvas">
           <ReactFlow
             nodes={nodes}
             onNodesChange={onNodesChange}
@@ -166,7 +166,7 @@ function Canvas() {
           }} />
 
           <div className="toolbar">
-            <strong>nf canvas</strong>
+            <h1>nf canvas</h1>
             <span className={`status ${live ? "live" : "off"}`} title={live ? "Receiving pushes" : "Not connected to the board server"}>
               {live ? "live" : "offline"}
             </span>
@@ -188,7 +188,7 @@ function Canvas() {
             </div>
           )}
           {loaded && nodes.length === 0 && <EmptyState />}
-        </div>
+        </main>
         {selected && <Inspector key={selected.id} widget={selected} onClose={() => setNodes((ns) => ns.map((n) => (n.selected ? { ...n, selected: false } : n)))} />}
       </div>
     </ActionsContext.Provider>

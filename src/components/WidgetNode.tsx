@@ -72,7 +72,7 @@ export const WidgetNode = memo(function WidgetNode({ data, selected }: NodeProps
   return (
     <div className={`widget${selected ? " selected" : ""}`}>
       <NodeResizer isVisible={selected && !actions.locked} minWidth={320} minHeight={240} lineClassName="resize-line" handleClassName="resize-handle" />
-      <header className="widget-drag">
+      <div className="widget-head widget-drag">
         <div className="title-block">
           <EditableText
             className="title"
@@ -98,9 +98,9 @@ export const WidgetNode = memo(function WidgetNode({ data, selected }: NodeProps
           <button title="Duplicate" onClick={() => actions.duplicate(widget.id)}>⧉</button>
           <button title={actions.locked ? "Unlock the layout (Q) to delete" : "Delete"} disabled={actions.locked} onClick={() => actions.remove(widget.id)}>✕</button>
         </div>
-      </header>
+      </div>
 
-      <nav className="tabs nodrag">
+      <div className="tabs nodrag" role="group" aria-label="View">
         {(["chart", "split", "data", "json", "source"] as Tab[]).map((t) => (
           <button key={t} className={tab === t ? "on" : ""} aria-pressed={tab === t} onClick={() => setTab(t)}>
             {TAB_LABEL[t]}{t === "data" && ds ? ` · ${ds.rows.length}` : ""}
@@ -112,7 +112,7 @@ export const WidgetNode = memo(function WidgetNode({ data, selected }: NodeProps
             Clear highlight ({highlight.size})
           </button>
         )}
-      </nav>
+      </div>
 
       <div className="widget-body">
         {(tab === "chart" || tab === "split") && renderer && (

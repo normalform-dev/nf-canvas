@@ -59,6 +59,7 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1
 }
 .toolbar button:hover, .widget-actions button:hover, .tabs button:hover, .chips button:hover { background: var(--wash); }
 button:disabled { opacity: 0.4; cursor: default; }
+.toolbar h1 { margin: 0; font-size: inherit; font-weight: 700; }
 .status { font-size: 11px; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--border); }
 .status::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
 .status.live::before { background: #0aac23; }
@@ -87,10 +88,10 @@ button:disabled { opacity: 0.4; cursor: default; }
 .react-flow__node:focus-visible { outline: none; }
 .react-flow__node:focus-visible > .widget { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent), var(--shadow); }
 .react-flow__node:focus-visible > .widget-frameless { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
-.widget header {
+.widget .widget-head {
   display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px 6px; cursor: grab; border-bottom: 1px solid var(--hair);
 }
-.widget header:active { cursor: grabbing; }
+.widget .widget-head:active { cursor: grabbing; }
 .title-block { flex: 1; min-width: 0; }
 .widget .title { font-size: 14px; font-weight: 600; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .widget .question { margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.35; white-space: pre-wrap;
