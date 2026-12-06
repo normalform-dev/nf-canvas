@@ -31,6 +31,7 @@ const toNode = (w: Widget, selected = false): WidgetNodeType => ({
   height: w.size.height,
   data: { widget: w },
   dragHandle: ".widget-drag",
+  ariaLabel: `Widget: ${w.title}. Enter selects it`,
   selected,
 });
 

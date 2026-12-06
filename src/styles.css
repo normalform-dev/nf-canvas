@@ -83,6 +83,10 @@ button:disabled { opacity: 0.4; cursor: default; }
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); overflow: hidden;
 }
 .widget.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+/* React Flow drops the outline of a focused node, so the card shows keyboard focus itself. */
+.react-flow__node:focus-visible { outline: none; }
+.react-flow__node:focus-visible > .widget { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent), var(--shadow); }
+.react-flow__node:focus-visible > .widget-frameless { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
 .widget header {
   display: flex; align-items: flex-start; gap: 8px; padding: 10px 12px 6px; cursor: grab; border-bottom: 1px solid var(--hair);
 }
