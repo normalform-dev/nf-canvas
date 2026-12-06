@@ -52,15 +52,17 @@ Each fix is its own commit. "Before" and "after" are paths under `ux-audit/`.
 - **The data table still renders 100 rows per page** without virtualization. That is within the guidelines' tolerance for a paged table, and scrolling stayed smooth with 1,500 rows.
 - **One check in my script has a false negative.** The tab-walk check reports "focus not visible" on widgets, because it inspects the node itself while the ring is drawn on the card inside it. Screenshots `after/b8-node-focus-*.png` show the ring.
 
-## Needs a decision
+## Decisions, now resolved
 
-| # | What I left alone | Why | My recommendation |
+You asked for every recommendation below to be carried out, and each is now done on this branch.
+
+| # | What was open | What the canvas does now | Commit |
 |---|---|---|---|
-| N1 | Deleting a widget, with ✕ or with the Delete key, is immediate and has no undo. During the final Chrome check, my own keyboard walk pressed Enter on a focused ✕ button and deleted a test widget from the audit board. That is exactly the accident this allows. | Adding a confirmation or an undo changes the flow, and an undo also needs the server to restore a widget. | Add a five-second "Widget deleted · Undo" toast. Keep the deletion local until the toast expires, then send the DELETE. Avoid a confirmation dialog, which slows down every deliberate delete. |
-| N2 | A result whose rows list is empty, such as `{"rows": []}`, shows as a one-row table holding `[]`, instead of "This result has no rows". | The cause is in table inference (`src/lib/datasets.ts:23`, `isRowList` requires at least one row), which the server's checks also use. | Treat an empty array under a key as an empty table with no columns, and show "This result has no rows" in the chart and data views. |
-| N3 | The console warns that the React Flow attribution is hidden (`proOptions.hideAttribution`). | React Flow allows hiding it only on a paid Pro plan, so this is a licensing question. | Either show the attribution (it is small, in a corner) or confirm a Pro subscription, then leave the setting. |
-| N4 | After a refused save, the inspector still shows the refused setting until you reload. The banner now says so. | Reverting means fetching the widget again after a failed save, which changes how saves flow. | On a failed save, fetch the widget with `GET /api/widgets/:id` and replace the local copy, so the screen always matches the board. |
-| N5 | The default chart for 80 SKUs is a horizontal bar chart whose labels overlap. | Changing chart inference changes what a push draws. | Above about 30 categories, default to the top 20 plus "Other", or to a table. |
+| N1 | Deleting a widget was immediate and had no undo. | Deleting hides the widget and shows "Widget deleted · Undo" for six seconds. Undo, or ⌘Z or Ctrl+Z, brings it back. The canvas sends the delete when the message ends, at the next delete, or as the tab closes. | `39d2454` |
+| N2 | A result with an empty list showed a one-row table holding `[]`. | An empty list is a table with no rows, and the chart and Data tab say "This result has no rows". | `5f9b997` |
+| N3 | The React Flow attribution was hidden, which needs a paid Pro plan. | The attribution shows in the bottom-right corner, and the mini-map sits above it. | `39d2454` |
+| N4 | After a refused save, the panel kept showing the refused setting. | The canvas reloads that widget from the board, so the panel shows the saved setting, and the message says so. | `39d2454` |
+| N5 | An 80-category bar chart drew overlapping labels. | A bar chart with more than 30 categories draws the largest 20 and says so under the plot. The Data tab still has every row. Folding the rest into one "Other" bar was tried and dropped, because its sum dwarfed every real bar. | `5493bb3` |
 
 ## Test, typecheck and axe results
 
@@ -78,3 +80,30 @@ The repo has no test suite, so the baseline is a typecheck plus a production bui
 | Layout: page overflow or chrome off screen | Empty card off screen at 375; toolbar and tool bar overlapping at 375 and 768; canvas 75px wide with the inspector open at 375 | None. At 375 the inspector sheet covers the canvas on purpose |
 
 The six views are 375, 768 and 1440 pixels, each in light and dark mode. The raw results are in `before/*-report.json` and `final/*-report.json`.
+
+## Second round: your follow-up requests
+
+These changes came from your messages during the second round. Screenshots and the performance measurements are in `round2/`.
+
+| Request | What changed | Commit | Screenshot |
+|---|---|---|---|
+| Use in-app drop-downs, not the system menu | Every drop-down is the canvas's own menu (`src/components/Select.tsx`), drawn in its colours in light and dark, with the full keyboard behaviour of a native menu. The SDK exports it, so custom widgets use it the same way as a `<select>`. Your four store widgets in `~/.nf-canvas/widgets` now use it, with labels; their earlier copies are in `~/.nf-canvas/widgets.backup-2026-12-05`. | `fc5c2b1` | `round2/menu-open-dark.png`, `round2/menu-theme-light.png` |
+| Make widget settings resizable, and fix the close mark | Drag the panel's left edge, or focus it and use the arrow keys, Home and End; a double-click resets it. The browser remembers the width, between 260 and 640 pixels. The close mark is drawn, so it sits centred. | `0eec793` | `round2/resized-light.png`, `round2/inspector-head-dark.png` |
+| No white edge when dragging the canvas | The app is fixed to the window, the page cannot bounce, and the page behind the app has the canvas colour in both themes. | `fc5c2b1` | — |
+| A setting to centre a selected widget | "Focus on select" in the toolbar. When it is on, selecting one widget flies the view to centre it beside the panel and pulses its outline once. Reduced motion skips the animation. | `fc5c2b1` | `round2/focus-dark.png` |
+| Crowded bar labels | Side-by-side bars keep a gap, groups keep a wider one, and value labels that would still collide are hidden (the tooltip has them). Together with N5 this fixes the chart in your screenshot. | `fe660d5`, `5493bb3` | `round2/spacing-dark.png` |
+| Performance | ECharts loads as its own file, in parallel, and charts start a few per frame instead of all at once. | `8767206` | — |
+
+**Performance on a 40-widget board** (Chrome, median of three runs, `round2/perf-*.json`):
+
+| Measure | Before | After |
+|---|---|---|
+| Time until every chart has drawn | 992 ms | 790 ms |
+| Main-thread long tasks during load | 486 ms (largest 424 ms) | 62 ms |
+| Frame time while panning and zooming (median and 95th percentile) | 16.7 and 16.8 ms | 16.7 and 16.8 ms |
+| JavaScript heap | 74 MB | 65 MB |
+| Script needed before the canvas draws (gzipped) | 542 kB | 174 kB, with ECharts (373 kB) downloading alongside |
+
+**Checks after the second round:** typecheck and build pass. axe reports no violations on the test board, empty, full and with a widget selected, at 375, 768 and 1440 pixels in light and dark, and none with a menu open. A sweep of every window width from 360 to 1920 pixels, with the panel closed and open at 260, 320 and 640 pixels, found no overlapping controls.
+
+**Still open, in your own widgets:** on your live board, axe flags two things that come from custom widgets in `~/.nf-canvas/widgets`, not from the canvas. The KPI tiles' green "▲ 5.4% vs 2025-Q2" text fails contrast in light mode, and the rank chart's lines have spoken names ("SKU-0076, latest rank 1. Press Enter to highlight.") that do not start with their visible text. I left both alone, since they are your widget designs.

@@ -1,0 +1,15 @@
+{
+ "label": "baseline",
+ "runs": 3,
+ "readyMs": 992,
+ "nodesMounted": 40,
+ "chartsMounted": 40,
+ "domNodes": 951,
+ "loadLongTaskMs": 486,
+ "loadMaxTaskMs": 424,
+ "panZoomFrameP50": 16.7,
+ "panZoomFrameP95": 16.8,
+ "framesOver50ms": 0,
+ "panZoomLongTaskMs": 0,
+ "heapMB": 74
+}

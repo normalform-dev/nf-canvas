@@ -1,0 +1,15 @@
+{
+ "label": "after",
+ "runs": 3,
+ "readyMs": 790,
+ "nodesMounted": 40,
+ "chartsMounted": 40,
+ "domNodes": 955,
+ "loadLongTaskMs": 62,
+ "loadMaxTaskMs": 62,
+ "panZoomFrameP50": 16.7,
+ "panZoomFrameP95": 16.8,
+ "framesOver50ms": 0,
+ "panZoomLongTaskMs": 0,
+ "heapMB": 65
+}
