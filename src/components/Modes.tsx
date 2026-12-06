@@ -48,18 +48,18 @@ export function useModes() {
 export function ModeBar({ mode, setMode, locked, setLocked }: ReturnType<typeof useModes>) {
   return (
     <div className="modebar" role="toolbar" aria-label="Canvas tools">
-      <button className={locked ? "on" : ""} onClick={() => setLocked(!locked)} title={locked ? "Unlock the layout (Q)" : "Lock the layout: no moving, resizing or deleting (Q)"} aria-pressed={locked}>
+      <button className={locked ? "on" : ""} onClick={() => setLocked(!locked)} title={locked ? "Unlock the layout (Q)" : "Lock the layout: no moving, resizing or deleting (Q)"} aria-pressed={locked} aria-label="Lock the layout" aria-keyshortcuts="Q">
         {locked ? <LockIcon /> : <UnlockIcon />}
-        <kbd>Q</kbd>
+        <kbd aria-hidden="true">Q</kbd>
       </button>
       <span className="sep" />
-      <button className={mode === "hand" ? "on" : ""} onClick={() => setMode("hand")} title="Hand: drag anywhere to pan (H, or hold Space)" aria-pressed={mode === "hand"}>
+      <button className={mode === "hand" ? "on" : ""} onClick={() => setMode("hand")} title="Hand: drag anywhere to pan (H, or hold Space)" aria-pressed={mode === "hand"} aria-label="Hand tool" aria-keyshortcuts="H">
         <HandIcon />
-        <kbd>H</kbd>
+        <kbd aria-hidden="true">H</kbd>
       </button>
-      <button className={mode === "select" ? "on" : ""} onClick={() => setMode("select")} title="Selection: select, move and resize widgets (V)" aria-pressed={mode === "select"}>
+      <button className={mode === "select" ? "on" : ""} onClick={() => setMode("select")} title="Selection: select, move and resize widgets (V)" aria-pressed={mode === "select"} aria-label="Selection tool" aria-keyshortcuts="V">
         <PointerIcon />
-        <kbd>V</kbd>
+        <kbd aria-hidden="true">V</kbd>
       </button>
     </div>
   );
