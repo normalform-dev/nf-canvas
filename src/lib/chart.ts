@@ -130,6 +130,11 @@ function cartesianOption(
         type: "bar",
         stack: stacked ? "total" : undefined,
         barMaxWidth: 24,
+        // Side-by-side bars keep a small gap between them and a wider one between groups, so neither the bars nor
+        // their value labels run together. A label that would still collide with another is hidden; the tooltip has it.
+        barGap: "18%",
+        barCategoryGap: keys.length > 1 && !stacked ? "32%" : "24%",
+        labelLayout: { hideOverlap: true },
         itemStyle: {
           color,
           borderRadius: top ? (horizontal ? [0, 4, 4, 0] : [4, 4, 0, 0]) : 0,
@@ -137,7 +142,7 @@ function cartesianOption(
           borderColor: stacked ? ink.surface : undefined,
           borderWidth: stacked ? 1 : 0,
         },
-        label: { show: !!config.labels, position: stacked ? "inside" : horizontal ? "right" : "top", color: ink.text, formatter: (p: any) => compact(p.value?.value ?? p.value) },
+        label: { show: !!config.labels, position: stacked ? "inside" : horizontal ? "right" : "top", distance: 6, fontSize: 11, color: ink.text, formatter: (p: any) => compact(p.value?.value ?? p.value) },
       } as SeriesOption;
     }
     if (t === "scatter") {
