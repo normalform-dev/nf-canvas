@@ -16,6 +16,9 @@ export const INK = {
 };
 
 const MAX_SERIES = 8;
+// A bar chart with more categories than this draws only the largest, because the bars and labels cannot fit.
+const MAX_BARS = 30;
+const KEEP_BARS = 20;
 const OTHER = "Other";
 
 export interface ChartModel {
@@ -80,8 +83,16 @@ export function buildChart(ds: Dataset, cfg: ChartConfig, dark: boolean): ChartM
     keys = [...allKeys.filter((k) => keep.includes(k)), OTHER];
   }
 
-  const value = (key: string, cat: string) => aggregate(cells.get(key)?.get(cat) ?? [], config.aggregate);
-  const sorted = sortCategories(categories, config.sort, (cat) => keys.reduce((a, k) => a + (value(k, cat) ?? 0), 0));
+  const raw = (key: string, cat: string) => aggregate(cells.get(key)?.get(cat) ?? [], config.aggregate);
+  const total = (cat: string) => keys.reduce((a, k) => a + Math.abs(raw(k, cat) ?? 0), 0);
+  // Past 30 categories a bar chart draws the 20 largest, in their usual order, and says so under the plot. The rest are
+  // not folded into one "Other" bar, because their sum would dwarf every real bar. The table view has every row.
+  const shown = config.chart.startsWith("bar") && categories.length > MAX_BARS
+    ? (() => { const keep = new Set([...categories].sort((a, b) => total(b) - total(a)).slice(0, KEEP_BARS)); return categories.filter((c) => keep.has(c)); })()
+    : categories;
+  const value = raw;
+  const sorted = sortCategories(shown, config.sort, (cat) => keys.reduce((a, k) => a + (value(k, cat) ?? 0), 0));
+  const note = shown.length < categories.length ? `Largest ${shown.length} of ${categories.length} shown. The Data tab has every row.` : undefined;
   // The slot is the series' place in the full list, so hiding or folding a series never repaints the others.
   const colorOf = (key: string) =>
     config.colors?.[key] ?? (key === OTHER ? ink.other : palette[allKeys.indexOf(key) % palette.length]);
@@ -92,7 +103,7 @@ export function buildChart(ds: Dataset, cfg: ChartConfig, dark: boolean): ChartM
   const option =
     config.chart === "pie"
       ? pieOption(sorted, keys[0], value, config, ink, palette, dim)
-      : cartesianOption(sorted, keys, value, config, ink, colorOf, dim, ds, highlight);
+      : cartesianOption(sorted, keys, value, config, ink, colorOf, dim, ds, highlight, note);
   return { config, categories: sorted, series, option };
 }
 
@@ -106,6 +117,7 @@ function cartesianOption(
   dim: (c: string) => boolean,
   ds: Dataset,
   highlight: Set<string>,
+  note?: string,
 ): EChartsOption {
   const t = config.chart as ChartType;
   const horizontal = t === "bar-horizontal";
@@ -200,7 +212,7 @@ function cartesianOption(
     backgroundColor: "transparent",
     animationDuration: 300,
     textStyle: { fontFamily: "inherit", color: ink.text },
-    grid: { left: horizontal ? 96 : 56, right: 24, top: keys.length > 1 && config.legend !== false ? 40 : 24, bottom: 44, containLabel: false },
+    grid: { left: horizontal ? 96 : 56, right: 24, top: keys.length > 1 && config.legend !== false ? 40 : 24, bottom: note ? 60 : 44, containLabel: false },
     legend: keys.length > 1 && config.legend !== false ? { type: "scroll", top: 4, right: 8, left: 96, icon: isLine ? "path://M0,4 L14,4 L14,6 L0,6 Z" : "roundRect", itemWidth: 14, itemHeight: isLine ? 6 : 10, textStyle: { color: ink.muted } } : { show: false },
     tooltip: {
       trigger: t === "scatter" ? "item" : "axis",
@@ -210,6 +222,7 @@ function cartesianOption(
       textStyle: { color: ink.text },
       formatter: (params: any) => tooltipHtml(Array.isArray(params) ? params : [params], ink),
     },
+    graphic: note ? [{ type: "text", left: 8, bottom: 4, silent: true, style: { text: note, fill: ink.muted, fontSize: 11 } }] : [],
     xAxis: horizontal ? valAxis : catAxis,
     yAxis: horizontal ? { ...catAxis, inverse: true } : valAxis,
     series: seriesOpts,
