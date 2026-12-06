@@ -44,8 +44,8 @@ code, pre { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 1
 
 /* Toolbar */
 .toolbar {
-  position: absolute; top: 12px; left: 12px; z-index: 5;
-  display: flex; align-items: center; gap: 10px; padding: 6px 10px;
+  position: absolute; top: 12px; left: 12px; z-index: 5; max-width: calc(100% - 24px);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 6px 10px; white-space: nowrap;
   background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow);
 }
 .toolbar button, .toolbar select, .widget-actions button, .tabs button, .chips button, .pager button {
@@ -62,7 +62,7 @@ button:disabled { opacity: 0.4; cursor: default; }
 .banner.error { background: #fde8e8; color: #8a1c1c; }
 
 .empty {
-  position: absolute; inset: 0; margin: auto; width: 520px; height: fit-content; z-index: 4;
+  position: absolute; inset: 0; margin: auto; width: min(520px, calc(100% - 24px)); height: fit-content; z-index: 4;
   background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; box-shadow: var(--shadow);
 }
 .empty h1 { font-size: 18px; margin: 0 0 6px; }
@@ -206,3 +206,14 @@ textarea.edit-field.question { font-size: 12px; line-height: 1.35; overflow: hid
 .copy-field .text-field { flex: 1; min-width: 0; font-family: ui-monospace, Menlo, monospace; font-size: 12px; }
 .copy-field button { padding: 4px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--ink); font: inherit; font-size: 12px; cursor: pointer; }
 .copy-field button:hover { border-color: var(--accent); }
+
+/* Narrow screens: the mode bar leaves the toolbar's row, first for the top right corner and then, on a phone, for the
+   bottom centre, so neither covers the other. */
+@media (max-width: 900px) {
+  .modebar { left: auto; right: 12px; transform: none; }
+}
+@media (max-width: 560px) {
+  .modebar { top: auto; bottom: 12px; left: 50%; right: auto; transform: translateX(-50%); }
+  .empty { padding: 18px 16px; }
+  .react-flow__minimap { display: none; }
+}

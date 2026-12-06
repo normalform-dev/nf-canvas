@@ -212,7 +212,7 @@ function EmptyState() {
     <div className="empty">
       <h1>Push an nf result to start</h1>
       <p>Every push becomes a widget: an interactive chart, its rows and the run it came from.</p>
-      <pre>{`nf run --script quarterly-spend-trend -q \\
+      <pre tabIndex={0} aria-label="Example command">{`nf run --script quarterly-spend-trend -q \\
   | nf-canvas push --title "Spend by quarter" \\
       --question "How did spend move quarter over quarter?"`}</pre>
       <p className="muted">Or <code>nf runs show &lt;run id&gt; | nf-canvas push</code> for an earlier run. <code>nf-canvas --help</code> lists every command.</p>
