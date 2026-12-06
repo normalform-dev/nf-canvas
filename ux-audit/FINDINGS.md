@@ -42,6 +42,7 @@ What passed is listed at the end.
 | F20 | The inspector's text fields show focus only as a 1-pixel border color change. | Inspector, keyboard | `before/full-1440-light-selected.png` | Focus is easy to lose when tabbing through the inspector. | `src/styles.css:176` |
 | F21 | "Fit all", a push arriving from the terminal and the zoom controls animate the view even when the system asks for reduced motion. | Board | — | Ignores `prefers-reduced-motion`. | `src/App.tsx:70`, `src/App.tsx:173` |
 | F22 | Icon-only buttons (⧉, ✕, ‹, ›) are named only by `title`, and the pager arrows have no name at all. | Widget card, data table | `before/states-many-rows.png` | `title` is not reliably announced, and the pager arrows are unnamed. | `src/components/WidgetNode.tsx:98`, `src/components/DataTable.tsx:67` |
+| F23 | The "Add a description" placeholder is muted text at 70% opacity, which fails 4.5:1. The final audit found it, at 375 with a widget selected that has no description. | Selected widget, 375 | `final/full-375-light-selected.png` (before the fix) | Low-contrast placeholder text. | `src/styles.css:87` |
 
 ## Not changed: needs a decision
 

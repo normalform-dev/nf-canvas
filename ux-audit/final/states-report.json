@@ -1,0 +1,98 @@
+{
+  "slow-light": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-slow-load-light.png",
+    "visibleText": "nf canvas\nlive\nLoading…\nFit all\nSystem theme\nLight\nDark\nQ\nH\nV"
+  },
+  "slow-dark": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-slow-load-dark.png",
+    "visibleText": "nf canvas\nlive\nLoading…\nFit all\nSystem theme\nLight\nDark\nQ\nH\nV"
+  },
+  "loadError-light": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-load-error-light.png",
+    "banner": "The board did not load: Could not read /Users/x/.nf-canvas/board.json: EACCES. Check the canvas log in ~/.nf-canvas, or restart the canvas with nf-canvas stop and nf-canvas start, then reload this page.\n✕",
+    "emptyShown": 0
+  },
+  "loadError-dark": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-load-error-dark.png",
+    "banner": "The board did not load: Could not read /Users/x/.nf-canvas/board.json: EACCES. Check the canvas log in ~/.nf-canvas, or restart the canvas with nf-canvas stop and nf-canvas start, then reload this page.\n✕",
+    "emptyShown": 0
+  },
+  "sseDown": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-events-down.png",
+    "status": "offline",
+    "statusTitle": "Not connected to the board server"
+  },
+  "tabs": {
+    "Chart + data": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-tab-chart-data.png",
+    "Data": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-tab-data.png",
+    "Raw JSON": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-tab-raw-json.png",
+    "Source": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-tab-source.png"
+  },
+  "warnPill": "q2 was cut at its row limit of 500 rows, so the answer may be incomplete.\nSource shop answered in 4.2 s, close to the 5 s limit.",
+  "manyRows": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-many-rows.png",
+    "foot": "1,500 rows · 4 columns\n‹\n1 / 15\n›",
+    "renderedRows": 100
+  },
+  "thFocusable": false,
+  "tablistRoles": {
+    "role": "group",
+    "tabRole": null,
+    "selected": "true"
+  },
+  "zeroRows": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-zero-rows.png",
+    "text": "No rows\nPNG\nCSV\n⧉\n✕\nChart\nChart + data\nData · 1\nRaw JSON\nSource\nrows\n[]\n1 row · 1 column"
+  },
+  "oneRow": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-one-row.png",
+    "foot": "1 row · 2 columns"
+  },
+  "tabErrors": [],
+  "emptyTitle": {
+    "valueAfterBlur": "Spend by quarter",
+    "feedback": null
+  },
+  "patchRefused": {
+    "shot": "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/states-save-refused-dark.png",
+    "banner": "Not saved: Column \"gross\" is not in table byRegion. Columns: group, quarter, net. The board kept its earlier setting; reload the page to see it.\n✕",
+    "chartNow": "Bar",
+    "dismissable": 1
+  },
+  "badJson": "inspector JSON field not found",
+  "inputErrors": [
+    "Failed to load resource: the server responded with a status of 409 (Conflict)"
+  ],
+  "modeButtonNames": [
+    {
+      "text": "Q",
+      "aria": "Lock the layout",
+      "title": "Lock the layout: no moving, resizing or deleting (Q)"
+    },
+    {
+      "text": "H",
+      "aria": "Hand tool",
+      "title": "Hand: drag anywhere to pan (H, or hold Space)"
+    },
+    {
+      "text": "V",
+      "aria": "Selection tool",
+      "title": "Selection: select, move and resize widgets (V)"
+    }
+  ],
+  "iconButtonNames": [
+    "PNG|aria=null|title=Download the chart as PNG",
+    "CSV|aria=null|title=Download the rows as CSV",
+    "⧉|aria=Duplicate widget|title=Duplicate",
+    "✕|aria=Delete widget|title=Delete",
+    "Data|aria=null|title=Show the data, raw JSON and source"
+  ],
+  "nodeFocus": {
+    "outline": "none 3px",
+    "shadow": "none",
+    "ariaLabel": "Widget: Spend by quarter. Enter selects it",
+    "role": "group"
+  },
+  "enterSelects": true,
+  "nodesBeforeDelete": 7
+}

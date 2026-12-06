@@ -1,0 +1,1447 @@
+{
+  "phase": "full",
+  "runs": [
+    {
+      "tag": "375-light",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-375-light-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-375-light-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 375
+      },
+      "axeBoard": [],
+      "smallTargets": [
+        "div.editable \"Title: Spend by quarter.\" 66x3",
+        "div.editable \"Description: How did spe\" 66x2",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 40\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: Net, gross and re\" 66x3",
+        "div.editable \"Description: This descri\" 66x5",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 40\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: Every order (1,50\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 1500\" 12x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: One row. Press En\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 1\" 8x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: No rows. Press En\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button.on \"Data · 1\" 9x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "th \"rows\" 89x3",
+        "button \"rows\" 89x3",
+        "button \"Data\" 6x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "div.editable \"Title: Where the money w\" 82x4",
+        "div.ledger-col \"2024-Q1: net 1,421,545.1\" 9x22",
+        "div.ledger-col \"2024-Q2: net 1,474,626.7\" 9x22",
+        "div.ledger-col \"2024-Q3: net 1,512,247.9\" 9x22",
+        "div.ledger-col \"2024-Q4: net 1,536,665.6\" 9x22",
+        "div.ledger-col \"2025-Q1: net 1,495,247.2\" 9x22",
+        "div.ledger-col \"2025-Q2: net 1,443,093.9\" 9x22",
+        "div.ledger-col \"2025-Q3: net 1,512,555.5\" 9x22",
+        "div.ledger-col \"2025-Q4: net 1,527,711.4\" 9x22",
+        "button.on \"All\" 6x3",
+        "button \"Central\" 10x3",
+        "button \"East\" 7x3",
+        "button \"North\" 8x3",
+        "button \"South\" 8x3",
+        "button \"West\" 7x3",
+        "div.editable \"Title: Most-ordered SKUs\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 80\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3"
+      ],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Spend by quarter. Ente",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Net, gross and returne",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Every order (1,500 row",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "selectError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.widget .widget-head').first()\u001b[22m\n\u001b[2m    - locator resolved to <div class=\"widget-head widget-drag\">…</",
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [
+          ".modebar × .inspector",
+          ".inspector × .react-flow__controls"
+        ],
+        "canvasWidth": 375
+      },
+      "axeSelected": [],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "375-dark",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-375-dark-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-375-dark-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 375
+      },
+      "axeBoard": [],
+      "smallTargets": [
+        "div.editable \"Title: Spend by quarter.\" 66x3",
+        "div.editable \"Description: How did spe\" 66x2",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 40\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: Net, gross and re\" 66x3",
+        "div.editable \"Description: This descri\" 66x5",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 40\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: Every order (1,50\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 1500\" 12x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: One row. Press En\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 1\" 8x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "div.editable \"Title: No rows. Press En\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button.on \"Data · 1\" 9x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3",
+        "th \"rows\" 89x3",
+        "button \"rows\" 89x3",
+        "button \"Data\" 6x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "div.editable \"Title: Where the money w\" 82x4",
+        "div.ledger-col \"2024-Q1: net 1,421,545.1\" 9x22",
+        "div.ledger-col \"2024-Q2: net 1,474,626.7\" 9x22",
+        "div.ledger-col \"2024-Q3: net 1,512,247.9\" 9x22",
+        "div.ledger-col \"2024-Q4: net 1,536,665.6\" 9x22",
+        "div.ledger-col \"2025-Q1: net 1,495,247.2\" 9x22",
+        "div.ledger-col \"2025-Q2: net 1,443,093.9\" 9x22",
+        "div.ledger-col \"2025-Q3: net 1,512,555.5\" 9x22",
+        "div.ledger-col \"2025-Q4: net 1,527,711.4\" 9x22",
+        "button.on \"All\" 6x3",
+        "button \"Central\" 10x3",
+        "button \"East\" 7x3",
+        "button \"North\" 8x3",
+        "button \"South\" 8x3",
+        "button \"West\" 7x3",
+        "div.editable \"Title: Most-ordered SKUs\" 66x3",
+        "button \"PNG\" 5x3",
+        "button \"CSV\" 5x3",
+        "button \"Duplicate widget\" 3x3",
+        "button \"Delete widget\" 3x3",
+        "button.on \"Chart\" 7x3",
+        "button \"Chart + data\" 12x3",
+        "button \"Data · 80\" 10x3",
+        "button \"Raw JSON\" 11x3",
+        "button \"Source\" 8x3"
+      ],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Spend by quarter. Ente",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Net, gross and returne",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Every order (1,500 row",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "selectError": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.widget .widget-head').first()\u001b[22m\n\u001b[2m    - locator resolved to <div class=\"widget-head widget-drag\">…</",
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [
+          ".modebar × .inspector",
+          ".inspector × .react-flow__controls"
+        ],
+        "canvasWidth": 375
+      },
+      "axeSelected": [],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "768-light",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-768-light-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-768-light-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 768
+      },
+      "axeBoard": [],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Spend by quarter. Ente",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Net, gross and returne",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Every order (1,500 row",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 468
+      },
+      "axeSelected": [],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "768-dark",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-768-dark-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-768-dark-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 768
+      },
+      "axeBoard": [],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Spend by quarter. Ente",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Net, gross and returne",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Every order (1,500 row",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 468
+      },
+      "axeSelected": [],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "1440-light",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-1440-light-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-1440-light-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 1440
+      },
+      "axeBoard": [],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Spend by quarter. Ente",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Net, gross and returne",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Every order (1,500 row",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 1140
+      },
+      "axeSelected": [],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    },
+    {
+      "tag": "1440-dark",
+      "shots": [
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-1440-dark-board.png",
+        "/Users/adamshedivy/Documents/IBM/sandbox/ai/normalform-dev/nf-canvas/ux-audit/final/full-1440-dark-selected.png"
+      ],
+      "layout": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 1440
+      },
+      "axeBoard": [],
+      "tab": [
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Spend by quarter. Ente",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Spend by quarter. Press",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: How did spend mov",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Net, gross and returne",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Net, gross and returned",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.question",
+          "name": "Description: This description ",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button.on",
+          "name": "Chart",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Chart + data",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Data · 40",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Raw JSON",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Source",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "div.react-flow__node.react-flow__node-widget",
+          "name": "Widget: Every order (1,500 row",
+          "visible": false,
+          "onScreen": true
+        },
+        {
+          "el": "div.editable.title",
+          "name": "Title: Every order (1,500 rows",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "PNG",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "CSV",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Duplicate widget",
+          "visible": true,
+          "onScreen": true
+        },
+        {
+          "el": "button",
+          "name": "Delete widget",
+          "visible": true,
+          "onScreen": true
+        }
+      ],
+      "layoutSelected": {
+        "pageOverflowX": false,
+        "offscreen": [],
+        "overlaps": [],
+        "canvasWidth": 1140
+      },
+      "axeSelected": [],
+      "escapeClosesInspector": true,
+      "log": {
+        "console": [
+          "warning: React Flow: It seems like you are hiding the attribution. Please only do this when you are subscribed to React Flow Pro: https://reactflow.dev/remove-attr\n%cYou can ignore this warning if you are subscribed. font-style: italic;"
+        ],
+        "failed": [],
+        "pageErrors": []
+      }
+    }
+  ]
+}
