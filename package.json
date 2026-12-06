@@ -1,0 +1,30 @@
+{
+  "name": "nf-canvas",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "An infinite canvas of interactive chart widgets built from NormalForm (nf) run envelopes",
+  "bin": {
+    "nf-canvas": "bin/nf-canvas.mjs"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p . && vite build",
+    "start": "npm run build && vite preview",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.0.3",
+    "echarts": "^6.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

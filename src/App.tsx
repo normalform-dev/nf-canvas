@@ -1,0 +1,233 @@
+import {
+  Background,
+  BackgroundVariant,
+  Controls,
+  MiniMap,
+  PanOnScrollMode,
+  ReactFlow,
+  ReactFlowProvider,
+  type Viewport,
+  useNodesState,
+  useReactFlow,
+} from "@xyflow/react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Inspector } from "./components/Inspector";
+import { HandLayer, ModeBar, useModes } from "./components/Modes";
+import { WidgetNode, type WidgetNodeType } from "./components/WidgetNode";
+import { deleteWidget, duplicateWidget, loadBoard, patchWidget, subscribe } from "./lib/api";
+import { ActionsContext, type BoardActions } from "./lib/model";
+import type { ChartConfig, Widget } from "./types";
+
+const nodeTypes = { widget: WidgetNode };
+const VIEWPORT_KEY = "nf-canvas.viewport";
+const THEME_KEY = "nf-canvas.theme";
+type Theme = "system" | "light" | "dark";
+
+const toNode = (w: Widget, selected = false): WidgetNodeType => ({
+  id: w.id,
+  type: "widget",
+  position: w.position,
+  width: w.size.width,
+  height: w.size.height,
+  data: { widget: w },
+  dragHandle: ".widget-drag",
+  selected,
+});
+
+export default function App() {
+  return (
+    <ReactFlowProvider>
+      <Canvas />
+    </ReactFlowProvider>
+  );
+}
+
+function Canvas() {
+  const [nodes, setNodes, onNodesChange] = useNodesState<WidgetNodeType>([]);
+  const [loaded, setLoaded] = useState(false);
+  const [live, setLive] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [theme, setTheme] = useState<Theme>(() => (localStorage.getItem(THEME_KEY) as Theme) ?? "system");
+  const dark = useDark(theme);
+  const modes = useModes();
+  const flow = useReactFlow();
+  const flowRef = useRef(flow);
+  flowRef.current = flow;
+  const savedViewport = useRef<Viewport | null>(JSON.parse(localStorage.getItem(VIEWPORT_KEY) ?? "null"));
+  const pending = useRef(new Map<string, { timer: ReturnType<typeof setTimeout>; patch: Parameters<typeof patchWidget>[1] }>());
+
+  useEffect(() => {
+    loadBoard()
+      .then((b) => { setNodes(b.widgets.map((w) => toNode(w))); setLoaded(true); })
+      .catch((e) => setError(String(e.message ?? e)));
+    return subscribe((e) => {
+      if (e.type === "deleted") return setNodes((ns) => ns.filter((n) => n.id !== e.id));
+      if (e.type === "created") {
+        setNodes((ns) => [...ns.map((n) => ({ ...n, selected: false })), toNode(e.widget, true)]);
+        // Bring a new widget into view, so a push from the terminal shows up where you are looking.
+        const { x, y } = e.widget.position;
+        const f = flowRef.current;
+        f.setCenter(x + e.widget.size.width / 2, y + e.widget.size.height / 2, { zoom: Math.max(f.getZoom(), 0.8), duration: 600 });
+        return;
+      }
+      if (!e.own) setNodes((ns) => ns.map((n) => (n.id === e.widget.id ? toNode(e.widget, n.selected) : n)));
+    }, setLive);
+  }, [setNodes]);
+
+  // Writes a widget change to the board shortly after the last edit, so dragging a color picker sends one request.
+  // Changes that arrive before the write merge into it, so a quick move after a config edit loses neither.
+  const save = useCallback((id: string, patch: Parameters<typeof patchWidget>[1], delay = 250) => {
+    const prev = pending.current.get(id);
+    if (prev) clearTimeout(prev.timer);
+    const merged = { ...prev?.patch, ...patch };
+    const timer = setTimeout(() => {
+      pending.current.delete(id);
+      patchWidget(id, merged).then(() => setError(null), (e) => setError(String(e.message ?? e)));
+    }, delay);
+    pending.current.set(id, { timer, patch: merged });
+  }, []);
+
+  const updateWidget = useCallback((id: string, fn: (w: Widget) => Widget) => {
+    let next: Widget | undefined;
+    setNodes((ns) => ns.map((n) => (n.id === id ? (next = fn(n.data.widget), { ...n, data: { widget: next } }) : n)));
+    return next;
+  }, [setNodes]);
+
+  const actions: BoardActions = useMemo(() => ({
+    dark,
+    locked: modes.locked,
+    setConfig(id, config: ChartConfig) {
+      updateWidget(id, (w) => ({ ...w, config }));
+      save(id, { config });
+    },
+    setTitle(id, title) {
+      updateWidget(id, (w) => ({ ...w, title }));
+      save(id, { title }, 0);
+    },
+    setDescription(id, question) {
+      updateWidget(id, (w) => ({ ...w, question: question || undefined }));
+      save(id, { question }, 0);
+    },
+    remove(id) {
+      setNodes((ns) => ns.filter((n) => n.id !== id));
+      void deleteWidget(id);
+    },
+    duplicate(id) { void duplicateWidget(id); },
+  }), [dark, modes.locked, save, setNodes, updateWidget]);
+
+  const selected = nodes.find((n) => n.selected)?.data.widget;
+
+  return (
+    <ActionsContext.Provider value={actions}>
+      <div className={`app${dark ? " dark" : ""}${modes.hand ? " mode-hand" : ""}`}>
+        <div className="canvas">
+          <ReactFlow
+            nodes={nodes}
+            onNodesChange={onNodesChange}
+            nodeTypes={nodeTypes}
+            forceColorMode={dark ? "dark" : "light"}
+            minZoom={0.1}
+            maxZoom={2.5}
+            defaultViewport={savedViewport.current ?? undefined}
+            fitView={!savedViewport.current}
+            fitViewOptions={{ padding: 0.2, maxZoom: 1 }}
+            onMoveEnd={(_, vp) => localStorage.setItem(VIEWPORT_KEY, JSON.stringify(vp))}
+            onNodeDragStop={(_, __, moved) => moved.forEach((n) => {
+              const position = { x: Math.round(n.position.x), y: Math.round(n.position.y) };
+              updateWidget(n.id, (w) => ({ ...w, position }));
+              save(n.id, { position }, 0);
+            })}
+            onNodesDelete={(deleted) => deleted.forEach((n) => void deleteWidget(n.id))}
+            proOptions={{ hideAttribution: true }}
+            // Selection mode: drag the background to select several widgets, pan with the middle or right button.
+            // The hand pans through HandLayer, and Space is handled by useModes, so React Flow's own key is off.
+            selectionOnDrag={!modes.hand}
+            panOnDrag={[1, 2]}
+            panActivationKeyCode={null}
+            // Scrolling pans, as in Excalidraw and Figma: two fingers on a trackpad move the canvas in any direction,
+            // and a mouse wheel moves it up and down (Shift for sideways). Pinch, or ⌘ or Ctrl with scroll, zooms.
+            panOnScroll
+            panOnScrollMode={PanOnScrollMode.Free}
+            zoomOnScroll={false}
+            zoomOnPinch
+            zoomActivationKeyCode={["Meta", "Control"]}
+            elementsSelectable={!modes.hand}
+            nodesDraggable={!modes.hand && !modes.locked}
+            deleteKeyCode={modes.locked || modes.hand ? null : ["Delete", "Backspace"]}
+          >
+            <Background variant={BackgroundVariant.Dots} gap={24} size={1.2} />
+            <Controls showInteractive={false} />
+            <MiniMap pannable zoomable nodeBorderRadius={8} />
+          </ReactFlow>
+          <ResizeSaver nodes={nodes} onSettled={(id, size, position) => {
+            updateWidget(id, (w) => ({ ...w, size, position }));
+            save(id, { size, position }, 0);
+          }} />
+
+          <div className="toolbar">
+            <strong>nf canvas</strong>
+            <span className={`status ${live ? "live" : "off"}`} title={live ? "Receiving pushes" : "Not connected to the board server"}>
+              {live ? "live" : "offline"}
+            </span>
+            <span className="muted">{nodes.length} widget{nodes.length === 1 ? "" : "s"}</span>
+            <button onClick={() => flow.fitView({ padding: 0.2, duration: 400, maxZoom: 1 })} disabled={!nodes.length}>Fit all</button>
+            <select value={theme} onChange={(e) => { setTheme(e.target.value as Theme); localStorage.setItem(THEME_KEY, e.target.value); }}>
+              <option value="system">System theme</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+
+          {modes.hand && <HandLayer />}
+          <ModeBar {...modes} />
+          {error && <div className="banner error">{error}</div>}
+          {loaded && nodes.length === 0 && <EmptyState />}
+        </div>
+        {selected && <Inspector key={selected.id} widget={selected} />}
+      </div>
+    </ActionsContext.Provider>
+  );
+}
+
+// Watches each node's size and, once a resize stops changing it, saves the new size and position.
+function ResizeSaver({ nodes, onSettled }: { nodes: WidgetNodeType[]; onSettled(id: string, size: Widget["size"], pos: Widget["position"]): void }) {
+  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
+  useEffect(() => {
+    for (const n of nodes) {
+      const w = n.data.widget;
+      const width = n.width ?? w.size.width, height = n.height ?? w.size.height;
+      if (Math.round(width) === w.size.width && Math.round(height) === w.size.height) continue;
+      clearTimeout(timers.current.get(n.id));
+      timers.current.set(n.id, setTimeout(() => {
+        timers.current.delete(n.id);
+        onSettled(n.id, { width: Math.round(width), height: Math.round(height) }, { x: Math.round(n.position.x), y: Math.round(n.position.y) });
+      }, 300));
+    }
+  }, [nodes, onSettled]);
+  return null;
+}
+
+function EmptyState() {
+  return (
+    <div className="empty">
+      <h1>Push an nf result to start</h1>
+      <p>Every push becomes a widget: an interactive chart, its rows and the run it came from.</p>
+      <pre>{`nf run --script quarterly-spend-trend -q \\
+  | nf-canvas push --title "Spend by quarter" \\
+      --question "How did spend move quarter over quarter?"`}</pre>
+      <p className="muted">Or <code>nf runs show &lt;run id&gt; | nf-canvas push</code> for an earlier run. <code>nf-canvas --help</code> lists every command.</p>
+    </div>
+  );
+}
+
+function useDark(theme: Theme) {
+  const query = "(prefers-color-scheme: dark)";
+  const [system, setSystem] = useState(() => matchMedia(query).matches);
+  useEffect(() => {
+    const m = matchMedia(query);
+    const on = () => setSystem(m.matches);
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return theme === "dark" || (theme === "system" && system);
+}

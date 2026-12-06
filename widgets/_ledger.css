@@ -1,0 +1,323 @@
+/* Styles for widgets/ledger.tsx. Every rule is scoped under .ledger so nothing leaks into the canvas. */
+
+.ledger {
+  container-type: size;
+  --paper: #f6f1e6;
+  --paper-edge: #e9e0cc;
+  --ink: #1d1a16;
+  --ink-soft: #6b6255;
+  --rule: #cfc4ad;
+  --accent: #c8401e;          /* vermilion: returns */
+  --accent-wash: rgba(200, 64, 30, 0.12);
+  --net: #1d1a16;
+  --focus: #2b5d8a;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  position: relative;
+  height: 100%;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr auto auto;
+  gap: 0;
+  padding: 22px 26px 14px;
+  color: var(--ink);
+  font-family: var(--serif);
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.7), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(120, 95, 50, 0.08), transparent 60%),
+    var(--paper);
+  border-radius: 3px;
+  box-shadow:
+    0 1px 0 var(--paper-edge),
+    0 18px 40px -18px rgba(40, 30, 15, 0.45),
+    0 2px 6px rgba(40, 30, 15, 0.12);
+  overflow: hidden;
+  isolation: isolate;
+  animation: ledger-in 420ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+/* A faint paper grain, drawn with SVG noise so it costs no image request. */
+.ledger::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* The perforated top edge of a receipt: half-holes punched in the canvas's own background color, inside the card,
+   because the card clips anything drawn outside it. */
+.ledger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 5px;
+  background: radial-gradient(circle at 7px 0, var(--plane, #111) 4px, transparent 4.5px) 0 0 / 14px 5px repeat-x;
+  pointer-events: none;
+}
+
+.ledger.dark {
+  --paper: #191612;
+  --paper-edge: #2a251e;
+  --ink: #f1e9d8;
+  --ink-soft: #a89d89;
+  --rule: #3d362b;
+  --accent: #f0714a;
+  --accent-wash: rgba(240, 113, 74, 0.14);
+  --net: #f1e9d8;
+  --focus: #8fbbe3;
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(255, 240, 210, 0.06), transparent 55%),
+    var(--paper);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--paper-edge);
+}
+.ledger.dark::before { mix-blend-mode: screen; opacity: 0.12; }
+
+/* Masthead: the band you drag the card by. */
+.ledger-mast {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 6px;
+  border-bottom: 3px double var(--ink);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  cursor: grab;
+  user-select: none;
+}
+.ledger-mast:active { cursor: grabbing; }
+.ledger-mast b { color: var(--ink); font-weight: 600; }
+
+.ledger-title { margin-top: 10px; min-width: 0; }
+.ledger-title .editable,
+.ledger-title .edit-field {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background: transparent;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ledger-title .deck .editable,
+.ledger-title .deck .edit-field {
+  margin-top: 3px;
+  font-size: 14px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink-soft);
+  white-space: normal;
+}
+.ledger-title .edit-field { border-color: var(--focus); }
+
+/* Headline figures. */
+.ledger-head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: end;
+  gap: 22px;
+  margin: 14px 0 8px;
+}
+.ledger-big { line-height: 0.9; }
+.ledger-big .label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.ledger-big .num {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(34px, 7cqw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.ledger-big .num small { font-size: 0.45em; letter-spacing: 0; margin-left: 2px; color: var(--ink-soft); }
+.ledger-stats {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+.ledger-stats div { text-align: right; }
+.ledger-stats strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 18px;
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ledger-stats .up { color: var(--focus); }
+.ledger-stats .down { color: var(--accent); }
+
+/* The chart: one receipt strip per quarter. */
+.ledger-chart {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: 8px;
+}
+.ledger-bars {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  border-bottom: 1.5px solid var(--ink);
+  position: relative;
+}
+.ledger-gridline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dotted var(--rule);
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+.ledger-gridline span { position: absolute; right: 0; top: -13px; }
+
+.ledger-col {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 160ms;
+}
+.ledger-col.gap { margin-left: 14px; }
+.ledger-col .stack {
+  position: relative;
+  width: min(70%, 34px);
+  display: flex;
+  flex-direction: column;
+  transform-origin: bottom;
+  animation: ledger-grow 700ms cubic-bezier(.2, .8, .2, 1) both;
+  animation-delay: calc(var(--i) * 45ms + 120ms);
+}
+.ledger-col .ret {
+  background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 5px);
+  border: 1px solid var(--accent);
+  border-bottom: none;
+  border-radius: 3px 3px 0 0;
+  box-sizing: border-box;
+}
+.ledger-col .net { background: var(--net); }
+.ledger-col:hover .stack, .ledger-col:focus-visible .stack, .ledger-col.focus .stack { filter: drop-shadow(0 0 0 var(--focus)); }
+.ledger-col.focus::before {
+  content: "";
+  position: absolute;
+  inset: -4px -1px -1px;
+  background: var(--accent-wash);
+  border-radius: 4px;
+  z-index: -1;
+}
+.ledger.has-hl .ledger-col:not(.hl) { opacity: 0.32; }
+.ledger-col.hl .stack::before {
+  content: "✓";
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 3px);
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+.ledger-axis {
+  display: flex;
+  gap: 6px;
+  margin-top: 5px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-soft);
+}
+.ledger-axis span { flex: 1; text-align: center; }
+.ledger-axis span.gap { margin-left: 14px; }
+.ledger-axis span.year { color: var(--ink); font-weight: 600; }
+
+.ledger-legend {
+  display: flex;
+  gap: 14px;
+  margin-top: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+.ledger-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; vertical-align: -1px; }
+.ledger-legend .k-net { background: var(--net); }
+.ledger-legend .k-ret { background: repeating-linear-gradient(135deg, var(--accent) 0 2px, transparent 2px 5px); border: 1px solid var(--accent); box-sizing: border-box; }
+
+/* Region chips. */
+.ledger-regions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.ledger-regions button {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 120ms, color 120ms, border-color 120ms;
+}
+.ledger-regions button:hover { border-color: var(--ink); color: var(--ink); }
+.ledger-regions button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+
+/* The printed receipt footer. */
+.ledger-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.ledger-foot span:last-child { overflow: hidden; text-overflow: ellipsis; }
+
+.ledger-empty { display: grid; place-items: center; height: 100%; font-style: italic; color: var(--ink-soft); }
+
+.ledger.compact { padding: 16px 18px 10px; }
+.ledger.compact .ledger-title > .editable,
+.ledger.compact .ledger-title > .edit-field { font-size: 20px; }
+.ledger.compact .ledger-stats strong { font-size: 15px; }
+
+@keyframes ledger-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes ledger-in { from { opacity: 0; transform: translateY(6px) rotate(-0.4deg); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ledger, .ledger-col .stack { animation: none; }
+}
