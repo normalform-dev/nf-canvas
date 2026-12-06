@@ -8,6 +8,7 @@
   --axis: #c2c2c2;
   --border: rgba(11, 11, 11, 0.1);
   --accent: #257de0;
+  --accent-strong: #1b67bd; /* the accent darkened so white text on it passes 4.5:1 */
   --wash: rgba(37, 125, 224, 0.08);
   --warn: #9a5b00;
   --warn-bg: #fff4dc;
@@ -27,6 +28,7 @@
   --axis: #474747;
   --border: rgba(255, 255, 255, 0.1);
   --accent: #338ced;
+  --accent-strong: #1f6fc9;
   --wash: rgba(51, 140, 237, 0.14);
   --warn: #f2c46b;
   --warn-bg: #3a2c10;
@@ -152,7 +154,7 @@ textarea.edit-field.question { font-size: 12px; line-height: 1.35; overflow: hid
 .field select, .field .filter { width: 100%; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .chips button { font-size: 12px; }
-.chips button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chips button.on { background: var(--accent-strong); border-color: var(--accent-strong); color: #fff; }
 .checks { display: flex; flex-direction: column; gap: 3px; }
 .checks label, .hl-list label { display: flex; align-items: center; gap: 6px; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
