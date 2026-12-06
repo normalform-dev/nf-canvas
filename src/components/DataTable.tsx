@@ -70,9 +70,9 @@ export function DataTable({ ds, xColumn, highlight, onHoverCategory }: Props) {
         <span>{plural(ds.rows.length, "row")} · {plural(ds.columns.length, "column")}</span>
         {pages > 1 && (
           <span className="pager">
-            <button disabled={page === 0} onClick={() => setPage(page - 1)}>‹</button>
+            <button disabled={page === 0} onClick={() => setPage(page - 1)} aria-label="Previous page">‹</button>
             {page + 1} / {pages}
-            <button disabled={page >= pages - 1} onClick={() => setPage(page + 1)}>›</button>
+            <button disabled={page >= pages - 1} onClick={() => setPage(page + 1)} aria-label="Next page">›</button>
           </span>
         )}
       </div>

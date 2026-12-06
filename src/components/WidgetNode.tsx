@@ -59,10 +59,10 @@ export const WidgetNode = memo(function WidgetNode({ data, selected }: NodeProps
       <div className={`widget-frameless${selected ? " selected" : ""}`}>
         <NodeResizer isVisible={selected && !actions.locked} minWidth={320} minHeight={240} lineClassName="resize-line" handleClassName="resize-handle" />
         <div className="float-bar">
-          <span className="widget-drag grip" title="Drag to move">⠿</span>
+          <span className="widget-drag grip" title="Drag to move" aria-hidden="true">⠿</span>
           <button title="Show the data, raw JSON and source" onClick={() => { setCardOpen(true); setTab("data"); }}>Data</button>
-          <button title="Duplicate" onClick={() => actions.duplicate(widget.id)}>⧉</button>
-          <button title={actions.locked ? "Unlock the layout (Q) to delete" : "Delete"} disabled={actions.locked} onClick={() => actions.remove(widget.id)}>✕</button>
+          <button title="Duplicate" aria-label="Duplicate widget" onClick={() => actions.duplicate(widget.id)}>⧉</button>
+          <button title={actions.locked ? "Unlock the layout (Q) to delete" : "Delete"} aria-label="Delete widget" disabled={actions.locked} onClick={() => actions.remove(widget.id)}>✕</button>
         </div>
         <CustomWidget renderer={renderer!} widget={widget} datasets={datasets} dataset={ds} selected={!!selected} />
       </div>
@@ -95,8 +95,8 @@ export const WidgetNode = memo(function WidgetNode({ data, selected }: NodeProps
           {frameless && <button title="Back to the widget's own card" onClick={() => { setCardOpen(false); setTab("chart"); }}>◱ Card</button>}
           <button title={renderer ? "PNG export covers built-in charts only" : "Download the chart as PNG"} onClick={exportPng} disabled={!!renderer || !drawable || (tab !== "chart" && tab !== "split")}>PNG</button>
           <button title="Download the rows as CSV" onClick={exportCsv} disabled={!ds}>CSV</button>
-          <button title="Duplicate" onClick={() => actions.duplicate(widget.id)}>⧉</button>
-          <button title={actions.locked ? "Unlock the layout (Q) to delete" : "Delete"} disabled={actions.locked} onClick={() => actions.remove(widget.id)}>✕</button>
+          <button title="Duplicate" aria-label="Duplicate widget" onClick={() => actions.duplicate(widget.id)}>⧉</button>
+          <button title={actions.locked ? "Unlock the layout (Q) to delete" : "Delete"} aria-label="Delete widget" disabled={actions.locked} onClick={() => actions.remove(widget.id)}>✕</button>
         </div>
       </div>
 
