@@ -1,6 +1,7 @@
-import * as echarts from "echarts";
+import type { ECharts } from "echarts";
 import { forwardRef, useEffect, useImperativeHandle, useRef } from "react";
 import type { EChartsOption } from "echarts";
+import { startChart } from "../lib/echarts";
 
 export interface ChartHandle {
   /** Highlights one category's marks, or clears the highlight when given null. */
@@ -18,22 +19,27 @@ interface Props {
 // One ECharts instance per widget. It resizes with its box, so resizing a widget redraws the chart to fit.
 export const Chart = forwardRef<ChartHandle, Props>(function Chart({ option, categories, dark, onCategoryClick }, ref) {
   const el = useRef<HTMLDivElement>(null);
-  const chart = useRef<echarts.ECharts | null>(null);
+  const chart = useRef<ECharts | null>(null);
+  const optionRef = useRef(option);
+  optionRef.current = option;
   const clickRef = useRef(onCategoryClick);
   clickRef.current = onCategoryClick;
   const catsRef = useRef(categories);
   catsRef.current = categories;
 
   useEffect(() => {
-    const c = echarts.init(el.current!, undefined, { renderer: "canvas" });
-    chart.current = c;
-    c.on("click", (p: any) => {
-      const name = p.componentType === "series" ? (p.seriesType === "scatter" && Array.isArray(p.value) ? catsRef.current[p.dataIndex] : p.name) : undefined;
-      if (name !== undefined) clickRef.current(String(name));
-    });
-    const ro = new ResizeObserver(() => c.resize());
-    ro.observe(el.current!);
-    return () => { ro.disconnect(); c.dispose(); chart.current = null; };
+    let ro: ResizeObserver | undefined;
+    const stop = startChart(el.current!, (c) => {
+      chart.current = c;
+      c.setOption(optionRef.current, { notMerge: true });
+      c.on("click", (p: any) => {
+        const name = p.componentType === "series" ? (p.seriesType === "scatter" && Array.isArray(p.value) ? catsRef.current[p.dataIndex] : p.name) : undefined;
+        if (name !== undefined) clickRef.current(String(name));
+      });
+      ro = new ResizeObserver(() => c.resize());
+      ro.observe(el.current!);
+    }, { renderer: "canvas" });
+    return () => { ro?.disconnect(); stop(); chart.current = null; };
   }, []);
 
   useEffect(() => {

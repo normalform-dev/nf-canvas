@@ -1,8 +1,9 @@
 // The SDK for custom widgets. A custom widget is a React component in widgets/<name>.tsx that default-exports
 // defineWidget({...}). The canvas passes it the widget's data, its saved props and the theme, and keeps the Data, Raw
 // JSON and Source tabs around it. WIDGETS.md documents the contract with examples.
-import * as echarts from "echarts";
+import type { ECharts } from "echarts";
 import type { EChartsOption } from "echarts";
+import { startChart } from "./lib/echarts";
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { INK, PALETTE, compact, escapeHtml, full } from "./lib/chart";
 import type { Column, Dataset, Row } from "./lib/datasets";
@@ -122,18 +123,23 @@ export function EChart({ option, onEvent, style }: {
   style?: React.CSSProperties;
 }) {
   const el = useRef<HTMLDivElement>(null);
-  const chart = useRef<echarts.ECharts | null>(null);
+  const chart = useRef<ECharts | null>(null);
   const handlers = useRef(onEvent);
   handlers.current = onEvent;
+  const optionRef = useRef(option);
+  optionRef.current = option;
   useEffect(() => {
-    const c = echarts.init(el.current!);
-    chart.current = c;
-    for (const name of ["click", "dblclick", "mouseover", "mouseout", "legendselectchanged", "brushSelected"] as const) {
-      c.on(name, (...args: unknown[]) => { handlers.current?.[name]?.(args[0]); });
-    }
-    const ro = new ResizeObserver(() => c.resize());
-    ro.observe(el.current!);
-    return () => { ro.disconnect(); c.dispose(); chart.current = null; };
+    let ro: ResizeObserver | undefined;
+    const stop = startChart(el.current!, (c) => {
+      chart.current = c;
+      c.setOption(optionRef.current, { notMerge: true });
+      for (const name of ["click", "dblclick", "mouseover", "mouseout", "legendselectchanged", "brushSelected"] as const) {
+        c.on(name, (...args: unknown[]) => { handlers.current?.[name]?.(args[0]); });
+      }
+      ro = new ResizeObserver(() => c.resize());
+      ro.observe(el.current!);
+    });
+    return () => { ro?.disconnect(); stop(); chart.current = null; };
   }, []);
   useEffect(() => { chart.current?.setOption(option, { notMerge: true }); }, [option]);
   return <div ref={el} style={{ width: "100%", height: "100%", ...style }} />;
