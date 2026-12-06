@@ -67,7 +67,7 @@ export function DataTable({ ds, xColumn, highlight, onHoverCategory }: Props) {
         </tbody>
       </table>
       <div className="table-foot">
-        <span>{ds.rows.length} rows · {ds.columns.length} columns</span>
+        <span>{plural(ds.rows.length, "row")} · {plural(ds.columns.length, "column")}</span>
         {pages > 1 && (
           <span className="pager">
             <button disabled={page === 0} onClick={() => setPage(page - 1)}>‹</button>
@@ -79,3 +79,5 @@ export function DataTable({ ds, xColumn, highlight, onHoverCategory }: Props) {
     </div>
   );
 }
+
+const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
